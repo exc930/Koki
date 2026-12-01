@@ -796,6 +796,37 @@ textarea{height:64px;padding:10px 12px;resize:vertical}
 .syf input{height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);color:var(--ink);font-size:1rem}
 .syb{display:flex;gap:8px}.syb .btn{flex:1}
 .syf .err:empty{display:none}
+
+/* ===== v12.1: phone = bottom bar, no title row; website = sidebar ===== */
+.top .row1,.pick{display:none!important}
+.top{padding-bottom:0}
+#toSettings{display:none}
+.vsw{flex-direction:column;align-items:center;gap:6px}
+.vlab{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:420px;gap:8px}
+.vt{border:0;background:none;color:var(--ink);font:800 calc(1rem*var(--ds)) var(--fd);padding:2px 4px;letter-spacing:-.01em}
+.vnav{display:none;align-items:center;gap:4px}
+.vb{width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--ink);display:grid;place-items:center;padding:0}
+.vb svg{width:20px;height:20px}.vb:hover{background:var(--sf)}
+.vtd{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:16px;background:none;color:var(--ink);font-weight:700;font-size:.85rem}
+.mwho{padding:4px 2px 2px}.mwho .dsec{margin:10px 6px 6px}
+.dhd img{width:34px;height:34px;border-radius:9px;flex:none}.dhd .dname{flex:1}
+.sbtog{display:none;color:var(--mute)}
+.snav{display:flex;flex-direction:column;gap:2px;padding:0 2px}
+.snb{display:flex;align-items:center;gap:14px;width:100%;min-height:46px;padding:0 12px;border:0;border-radius:12px;background:none;color:var(--ink);font-weight:600;text-align:left;white-space:nowrap;overflow:hidden}
+.snb svg{width:22px;height:22px;flex:none;color:var(--mute)}
+.snb:hover{background:var(--sf)}
+.snb[aria-current=page]{background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac)}.snb[aria-current=page] svg{color:var(--ac)}
+html.wide{--sbw:248px}html.wide.sbc{--sbw:72px}
+html.wide .tabs,html.wide .scrim{display:none!important}
+html.wide .drawer{transform:none;width:var(--sbw);box-shadow:none;border-right:1px solid var(--line);transition:width .2s;padding-top:max(14px,env(safe-area-inset-top,0px));overflow-x:hidden}
+html.wide .app>.top,html.wide .app>.vsw,html.wide .app>.views{margin-left:var(--sbw);transition:margin-left .2s}
+html.wide .app>.top{min-height:0}
+html.wide .sbtog{display:grid}
+html.wide .vnav{display:flex}
+html.wide .vt{pointer-events:none}
+html.wide.sbc .dhd{justify-content:center;padding-left:0;padding-right:0}
+html.wide.sbc .dhd img,html.wide.sbc .dhd .dname,html.wide.sbc .snb span,html.wide.sbc .who{display:none}
+html.wide.sbc .snb{justify-content:center;padding:0}
 </style>
 </head>
 <body>
@@ -819,7 +850,7 @@ textarea{height:64px;padding:10px 12px;resize:vertical}
     <div class="pick" id="pick"><div class="pin"><div class="mrow" id="mRow" role="listbox" aria-label="Jump to month"></div></div></div>
   </header>
 
-  <nav class="vsw" id="vsw" aria-label="Calendar view"><span class="pill"><button data-go="schedule">List</button><button data-go="month">Month</button><button data-go="week">Week</button><button data-go="day">Day</button></span></nav>
+  <nav class="vsw" id="vsw" aria-label="Calendar view"><div class="vlab"><button type="button" class="vt" id="vTitle" title="Go to today">December</button><span class="vnav"><button type="button" class="vb" id="vPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="vb" id="vNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="vtd" id="vToday">Today</button></span></div><span class="pill"><button data-go="schedule">List</button><button data-go="month">Month</button><button data-go="week">Week</button><button data-go="day">Day</button></span></nav>
   <main class="views" id="views">
     <section class="view mview" id="v-home" aria-label="Money"><div class="mpage" id="mhome"></div></section>
     <section class="view mview" id="v-bank" aria-label="Bank"><div class="mpage" id="mbank"></div></section>
@@ -866,7 +897,7 @@ textarea{height:64px;padding:10px 12px;resize:vertical}
           <div class="opt"><span class="ol">Restore or import<small>Adds events, calendars and money from a backup or import file</small></span><button class="obtn" id="bkLoad">Choose file</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
         </div>
         <p class="fine status"></p>
-        <p class="fine">Kyro · version 12.0</p>
+        <p class="fine">Kyro · version 12.1</p>
       </div>
     </section>
   </main>
@@ -883,7 +914,8 @@ textarea{height:64px;padding:10px 12px;resize:vertical}
 
   <div class="scrim" id="scrim"></div>
   <aside class="drawer" id="drawer" aria-label="Menu" inert>
-    <div class="dhd">Kyro</div>
+    <div class="dhd"><img src="icon-180.png" alt=""><span class="dname">Kyro</span><button type="button" class="vb sbtog" id="sbTog" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+    <nav class="snav" id="snav" aria-label="Sections"></nav>
     <div class="dcal">
     <p class="dsec">My calendars</p>
     <ul class="cal-l" id="calList"></ul>
@@ -986,7 +1018,7 @@ textarea{height:64px;padding:10px 12px;resize:vertical}
   <datalist id="sTypes"><option value="Lecture"><option value="Lab"><option value="Clinical"><option value="Online"><option value="Seminar"></datalist>
 </dialog>
 
-<dialog id="moreSheet" aria-label="More"><div class="sh"><div class="grab"></div><div class="fh"><span style="width:60px"></span><h3>More</h3><button type="button" class="obtn" id="moreDone">Done</button></div><ul class="mlist" id="moreList"></ul></div></dialog>
+<dialog id="moreSheet" aria-label="More"><div class="sh"><div class="grab"></div><div class="fh"><span style="width:60px"></span><h3>More</h3><button type="button" class="obtn" id="moreDone">Done</button></div><ul class="mlist" id="moreList"></ul><div class="mwho"><p class="dsec">Whose money</p><span class="pill whop" id="whoPill2" role="group" aria-label="Whose money"></span></div></div></dialog>
 <dialog id="mSheet" aria-labelledby="mTitle">
   <form class="sh" id="mForm" novalidate>
     <div class="grab"></div>
@@ -1222,7 +1254,7 @@ function setTitle(){
   else if(view==='week'){const a=weekStartOf(d),b=addDays(a,6);t=a.getMonth()===b.getMonth()?MONTHS[a.getMonth()]:`${MON3[a.getMonth()]} – ${MON3[b.getMonth()]}`;if(b.getFullYear()!==cy)t+=' '+b.getFullYear()}
   else if(view==='schedule')t=$('#tMain').dataset.sched||MONTHS[d.getMonth()];
   else{t=MONTHS[d.getMonth()];if(d.getFullYear()!==cy)t+=' '+d.getFullYear()}
-  $('#tMain').textContent=t;$('#tdNum').textContent=new Date().getDate();
+  $('#tMain').textContent=t;$('#tdNum').textContent=new Date().getDate();const vt=$('#vTitle');if(vt)vt.textContent=t;
 }
 
 // Month picker: a row of month buttons
@@ -1854,10 +1886,11 @@ function applySnap(){
 }
 function useProf(p){prof=p;loadMoney();if(mode==='db')applySnap();else loadLocal()}
 function renderWho(){
-  $('#whoPill').innerHTML=PROFS.map(x=>`<button type="button" data-p="${x.id}" aria-pressed="${x.id===prof}">${esc(x.name)}</button>`).join('');
+  const wh=PROFS.map(x=>`<button type="button" data-p="${x.id}" aria-pressed="${x.id===prof}">${esc(x.name)}</button>`).join('');$('#whoPill').innerHTML=wh;const w2=$('#whoPill2');if(w2)w2.innerHTML=wh;
 }
-$('#whoPill').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.p===prof)return;
-  useProf(b.dataset.p);lsSet('mycal.profile',prof);renderWho();renderCals();drawer(false);toast(`Showing ${profName()}’s calendar`)});
+const pickWho=e=>{const b=e.target.closest('button');if(!b||b.dataset.p===prof)return;
+  useProf(b.dataset.p);lsSet('mycal.profile',prof);renderWho();renderCals();toast(`Showing ${profName()}’s money`)};
+$('#whoPill').addEventListener('click',pickWho);$('#whoPill2').addEventListener('click',pickWho);
 $('#whoEdit').addEventListener('click',()=>{const r=$('#whoRen');r.hidden=!r.hidden;if(!r.hidden){$('#whoN1').value=PROFS[0].name;$('#whoN2').value=PROFS[1].name;$('#whoN1').focus()}});
 $('#whoDone').addEventListener('click',()=>{PROFS[0].name=$('#whoN1').value.trim()||PROFS[0].name;PROFS[1].name=$('#whoN2').value.trim()||PROFS[1].name;lsSet('mycal.profiles',PROFS);$('#whoRen').hidden=true;renderWho()});
 renderWho();
@@ -2541,7 +2574,7 @@ loadMoney();
 // Every saved key gets a "last changed" time (mycal.mt). A sync pulls the account's copy, keeps the newer copy of each key,
 // saves the result here and pushes it back. Which person is showing and the current view stay on each device.
 const SB={url:'https://dgzlfetjxfgioepxynyi.supabase.co',key:'sb_publishable_CC-CUUPuXJx6mpVar2_miQ_ZlG7eLGt'};
-const SYNC_SKIP=/^mycal\.(sync|mt|profile|view|lastBackup)$/;
+const SYNC_SKIP=/^mycal\.(sync|mt|profile|view|lastBackup|sbc)$/;
 const syncKey=k=>typeof k==='string'&&k.startsWith('mycal.')&&!SYNC_SKIP.test(k);
 const rawGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}};
 const rawSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
@@ -2672,18 +2705,33 @@ const pinned=()=>{const p=(Array.isArray(S.pin)?S.pin:['home','bank','bills','bu
 function applyTabs(){
   const p=pinned(),nav=$('.tabs');TABS.forEach(v=>{const b=nav.querySelector(`[data-go="${v}"]`);if(b)b.hidden=!p.includes(v)});
   p.forEach(v=>nav.appendChild(nav.querySelector(`[data-go="${v}"]`)));nav.appendChild($('#moreBtn'));
-  const vg=CALV.includes(view)?'cal':view;$('#moreBtn').setAttribute('aria-current',TABS.includes(vg)&&!p.includes(vg)?'page':'false');
+  const vg=CALV.includes(view)?'cal':view;$('#moreBtn').setAttribute('aria-current',(TABS.includes(vg)&&!p.includes(vg))||vg==='settings'?'page':'false');
+  $$('#snav [data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===vg?'page':'false'));
   const g=$('#pinGrp');if(g)g.innerHTML=TABS.map(v=>`<div class="opt"><label class="ol" for="pin-${v}" style="font-size:1rem;font-weight:400">${TABL[v]}</label><input type="checkbox" class="sw" id="pin-${v}" data-pin="${v}" role="switch"${p.includes(v)?' checked':''}${!p.includes(v)&&p.length>=4?' disabled':''}></div>`).join('');
 }
 $('#pinGrp').addEventListener('change',e=>{const v=e.target.dataset.pin;if(!v)return;let p=pinned();
   if(e.target.checked){if(p.length>=4){e.target.checked=false;toast('Pick up to 4. Turn one off first.');return}p.push(v)}else{if(p.length<=1){e.target.checked=true;toast('Keep at least one.');return}p=p.filter(x=>x!==v)}
   S.pin=TABS.filter(x=>p.includes(x));saveSettings()});
 $('#moreBtn').addEventListener('click',()=>{const p=pinned();
-  $('#moreList').innerHTML=TABS.filter(v=>!p.includes(v)).map(v=>`<li class="mrw" data-mgo="${v}"><span class="mi">${$(`.tabs [data-go="${v}"] svg`).outerHTML}</span><span class="mt"><b>${TABL[v]}</b></span>${RCHEV.replace('<svg','<svg class="chev"')}</li>`).join('');
+  $('#moreList').innerHTML=[...TABS.filter(v=>!p.includes(v)),'settings'].map(v=>`<li class="mrw" data-mgo="${v}"><span class="mi">${navIcon(v)}</span><span class="mt"><b>${TABL[v]||'Settings'}</b></span>${RCHEV.replace('<svg','<svg class="chev"')}</li>`).join('');renderWho();
   openSheet($('#moreSheet'))});
 $('#moreList').addEventListener('click',e=>{const r=e.target.closest('[data-mgo]');if(!r)return;closeSheet($('#moreSheet'));go(r.dataset.mgo)});
 $('#moreDone').addEventListener('click',()=>closeSheet($('#moreSheet')));
 applyTabs();
+
+// ---------- sidebar (website) and layout mode ----------
+const SETI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
+function navIcon(v){return v==='settings'?SETI:($(`.tabs [data-go="${v}"] svg`)?.outerHTML||'')}
+$('#snav').innerHTML=[...TABS,'settings'].map(v=>`<button type="button" class="snb" data-go="${v}" title="${TABL[v]||'Settings'}">${navIcon(v)}<span>${TABL[v]||'Settings'}</span></button>`).join('');
+$('#snav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+const WIDE=matchMedia('(min-width: 900px)');
+function layoutMode(){const w=WIDE.matches,r=document.documentElement;r.classList.toggle('wide',w);r.classList.toggle('sbc',w&&!!lsGet('mycal.sbc',false));
+  const d=$('#drawer');if(w){d.removeAttribute('inert');d.classList.remove('on');$('#scrim').classList.remove('on');renderWho()}else d.setAttribute('inert','')}
+WIDE.addEventListener?.('change',layoutMode);layoutMode();
+$('#sbTog').addEventListener('click',()=>{lsSet('mycal.sbc',!lsGet('mycal.sbc',false));layoutMode()});
+$('#vPrev').addEventListener('click',()=>step(-1));$('#vNext').addEventListener('click',()=>step(1));
+$('#vToday').addEventListener('click',()=>goToday());$('#vTitle').addEventListener('click',()=>goToday());
+try{render()}catch(_){}
 
 // Swipe: change month/week/day; swipe from the left edge opens the menu
 let tx=null,ty=0,edge=false;
@@ -2691,7 +2739,7 @@ $('#app').addEventListener('touchstart',e=>{if(e.touches.length>1||$('#drawer').
 $('#app').addEventListener('touchend',e=>{
   if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
   if(Math.abs(dx)<60||Math.abs(dx)<2*Math.abs(dy))return;
-  if(edge&&dx>0){drawer(true);return}
+  if(edge&&dx>0&&WIDE.matches){drawer(true);return}
 },{passive:true});
 // The page follows your finger, then snaps to the next or previous month/week/day
 const swTarget=()=>view==='month'?$('#v-month .mwrap'):(view==='week'||view==='day')?$(`#v-${view} .tlw`):null;
