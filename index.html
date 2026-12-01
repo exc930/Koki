@@ -518,6 +518,16 @@ label{font-size:.85rem;font-weight:600;display:flex;flex-direction:column;gap:5p
 input[type=text],input[type=date],input[type=time],input[type=search],input[type=number],select,textarea{font:16px var(--fb);height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
 textarea{height:64px;padding:10px 12px;resize:vertical}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+#mBody [hidden]{display:none!important}
+.mtri{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1fr);gap:8px;margin-top:5px}
+.mterm,.mrep,.mrepb,.mcus{display:flex;flex-direction:column;gap:10px}
+.mrep{border:1px solid var(--line);border-radius:14px;padding:2px 12px}.mrepb{padding-bottom:12px}.mrep .chips{flex-wrap:wrap;overflow:visible}
+.mrep>.mtog{margin:0}.mmore{border-top:1px solid var(--line);padding-top:8px}
+.mmore summary{font-weight:700;font-size:.88rem;color:var(--ac);cursor:pointer;min-height:36px;display:flex;align-items:center;list-style:none}
+.mmore summary::-webkit-details-marker{display:none}.mmore summary::after{content:'›';margin-left:6px;transition:transform .2s}.mmore[open] summary::after{transform:rotate(90deg)}
+.mmore[open]{display:flex;flex-direction:column;gap:10px}
+.mskip{flex-wrap:wrap;overflow:visible}.mskip label{padding:0 11px;height:34px}
+.mdegh{font-size:1.02rem;font-weight:800;margin:18px 0 2px}
 .chk{flex-direction:row;align-items:center;justify-content:space-between;font-weight:600;min-height:40px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -872,6 +882,8 @@ label.warn input,div.warn select,label.warn select{outline:2px solid #f59e0b;out
 .rcp{height:8px;border-radius:4px;background:var(--sf2);overflow:hidden}.rcp i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
 #rcView{padding:0;border:0;background:transparent;max-width:96vw;max-height:92vh}#rcView img{max-width:96vw;max-height:90vh;border-radius:12px;display:block}
 .btn.rcv{width:100%;margin-bottom:10px}
+
+@media (max-width:759px){html.wide:not(.sbc) .drawer{box-shadow:0 0 0 100vmax rgba(5,8,25,.35);z-index:20}html.wide:not(.sbc) .app>.top,html.wide:not(.sbc) .app>.vsw,html.wide:not(.sbc) .app>.views{margin-left:72px}}
 </style>
 </head>
 <body>
@@ -943,7 +955,7 @@ label.warn input,div.warn select,label.warn select{outline:2px solid #f59e0b;out
           <div class="opt"><span class="ol">Restore or import<small>Adds events, calendars and money from a backup or import file</small></span><button class="obtn" id="bkLoad">Choose file</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
         </div>
         <p class="fine status"></p>
-        <p class="fine">Kyro · version 12.4</p>
+        <p class="fine">Kyro · version 12.9</p>
       </div>
     </section>
   </main>
@@ -2161,16 +2173,43 @@ const shortDate=k=>`${MON3[parse(k).getMonth()]} ${parse(k).getDate()}`;
 const relDay=k=>{const n=Math.round((parse(k)-parse(todayK()))/864e5);return n===0?'Today':n===1?'Tomorrow':n===-1?'Yesterday':n<0?`${-n} days late`:n<7?`${DAYS[parse(k).getDay()]}`:shortDate(k)};
 
 // ---------- every date something is due between a and b ----------
+const WDN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],NTHL=['','1st','2nd','3rd','4th','last'];
+const parseDays=s=>[...new Set(String(s||'').toLowerCase().replace(/and|&/g,',').split(/[\s,]+/).map(t=>/^last/.test(t)?99:parseInt(t)).filter(n=>n>=1&&(n<=31||n===99)))].sort((a,b)=>a-b);
+function nthWd(y,m,n,w){const L=dimOf(y,m);if(n>=5)return L-((new Date(y,m,L).getDay()-w+7)%7);const d=1+((w-new Date(y,m,1).getDay()+7)%7)+(n-1)*7;return d<=L?d:0}
+const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 function occIn(it,a,b,back){
+  if(it.kind==='card')return occRaw(it,a,b,back);
+  let out=occRaw(it,a,b,back);if((it.freq||'monthly')==='once')return out;
+  if(Array.isArray(it.skip)&&it.skip.length){const sk=new Set(it.skip.map(Number));out=out.filter(k=>!sk.has(+k.slice(5,7)-1))}
+  const e=endOf(it);if(e)out=out.filter(k=>k<=e);return out;
+}
+const END_C=new Map();
+function endOf(it){
+  if((it.freq||'monthly')==='once')return '';
+  if(it.endType==='date'&&/^\d{4}-\d\d-\d\d$/.test(it.endD||''))return it.endD;
+  const N=Math.round(+it.endN||0);if(it.endType!=='count'||N<1)return '';
+  const A=it.kind==='income'?it.next:it.due;if(!A)return '';
+  const ck=JSON.stringify([A,N,it.freq,it.every,it.evu,it.on,it.days,it.nth,it.wd,it.skip]);if(END_C.has(ck))return END_C.get(ck);
+  const sk=new Set((it.skip||[]).map(Number));let got=0,res='',from=A;
+  for(let i=0;i<80&&!res;i++){const to=key(addDays(parse(from),365));for(const k of occRaw(it,from,to,false)){if(sk.has(+k.slice(5,7)-1))continue;if(++got===N){res=k;break}}from=key(addDays(parse(to),1))}
+  END_C.set(ck,res);return res;
+}
+function occRaw(it,a,b,back){
   const out=[];
   if(it.kind==='card'){const day=Math.min(31,Math.max(1,+it.day||1));let d=parse(a);d=new Date(d.getFullYear(),d.getMonth(),1);
     while(key(d)<=b){const k=key(new Date(d.getFullYear(),d.getMonth(),Math.min(day,dimOf(d.getFullYear(),d.getMonth()))));if(k>=a&&k<=b&&(back||!it.since||k>=it.since))out.push(k);d=new Date(d.getFullYear(),d.getMonth()+1,1)}return out}
   const A=it.kind==='income'?it.next:it.due;if(!A)return out;const f=it.freq||'monthly',D=parse(A);
   if(f==='once'){if(A>=a&&A<=b)out.push(A);return out}
-  if(f==='weekly'||f==='biweekly'){const st=f==='weekly'?7:14;let n=Math.ceil(Math.round((parse(a)-D)/864e5)/st);if(!back)n=Math.max(0,n);for(let d=addDays(D,n*st);key(d)<=b;d=addDays(d,st))if((back||key(d)>=A)&&key(d)>=a)out.push(key(d));return out}
+  const cu=f==='custom',ev=Math.max(1,Math.round(+it.every||1)),u=it.evu||'month';
+  if(f==='weekly'||f==='biweekly'||(cu&&(u==='day'||u==='week'))){const st=cu?ev*(u==='week'?7:1):f==='weekly'?7:14;let n=Math.ceil(Math.round((parse(a)-D)/864e5)/st);if(!back)n=Math.max(0,n);for(let d=addDays(D,n*st);key(d)<=b;d=addDays(d,st))if((back||key(d)>=A)&&key(d)>=a)out.push(key(d));return out}
   const day=D.getDate();let d=parse(a);d=new Date(d.getFullYear(),d.getMonth(),1);
   while(key(d)<=b){const y=d.getFullYear(),m=d.getMonth(),L=dimOf(y,m);
-    const days=f==='semimonthly'?[day,day+15>L?L:day+15]:f==='yearly'?(m===D.getMonth()?[day]:[]):[day];
+    let days;
+    if(cu){const per=u==='year'?12*ev:ev,md=(y-D.getFullYear())*12+m-D.getMonth();
+      if(((md%per)+per)%per)days=[];else if(u==='month'&&it.on==='days')days=parseDays(it.days).map(x=>Math.min(x,L));
+      else if(u==='month'&&it.on==='nth'){const x=nthWd(y,m,+it.nth||1,+it.wd||0);days=x?[x]:[]}else days=[day];
+      days=[...new Set(days)].sort((p,q)=>p-q)}
+    else days=f==='semimonthly'?[day,day+15>L?L:day+15]:f==='yearly'?(m===D.getMonth()?[day]:[]):[day];
     for(const dd of days){const k=key(new Date(y,m,Math.min(dd,L)));if((back||k>=A)&&k>=a&&k<=b)out.push(k)}
     d=new Date(y,m+1,1)}
   return out;
@@ -2213,6 +2252,7 @@ const PRESETS={
   bill:[['home','🏠','Rent'],['util','⚡','Electricity'],['util','💧','Water'],['phone','📶','Internet'],['phone','📱','Phone'],['car','🚗','Car payment'],['ins','🛡️','Car insurance'],['ins','🩺','Health insurance'],['sub','📺','Streaming'],['sub','🎵','Music'],['other','🧾','Other']],
   school:[['school','🎓','Tuition'],['school','🏫','Fees'],['school','📚','Books'],['school','💻','ATI'],['school','🗂️','Complio'],['school','🧪','Lab kit'],['school','🥼','Scrubs'],['school','👟','Shoes'],['school','🩺','Stethoscope'],['school','⌚','Watch'],['school','📝','TEAS'],['school','🎓','NCLEX'],['school','🔎','Background check'],['school','🧫','Drug screen'],['school','💉','Vaccines']]
 };
+const termSort=t=>{const m=/^(Spring|Summer|Fall)\s*([ABC])?\s*(\d{4})?/i.exec(t||'');if(!m)return t?9e8:1e9;return (+m[3]||0)*100+['spring','summer','fall'].indexOf(m[1].toLowerCase())*10+(m[2]?' ABC'.indexOf(m[2].toUpperCase()):0)};
 const SCHOOLGRP={Tuition:'Tuition & fees',Fees:'Tuition & fees',Books:'Books & supplies',ATI:'Books & supplies',Complio:'Books & supplies','Lab kit':'Books & supplies',Scrubs:'Uniforms & equipment',Shoes:'Uniforms & equipment',Stethoscope:'Uniforms & equipment',Watch:'Uniforms & equipment',TEAS:'Exams & licensing',NCLEX:'Exams & licensing','Background check':'Exams & licensing','Drug screen':'Exams & licensing',Vaccines:'Exams & licensing'};
 
 // ---------- what's due ----------
@@ -2250,7 +2290,15 @@ const ck=(on,attrs,label)=>`<button class="mck${on?' on':''}" ${attrs} aria-labe
 const secH=(title,right)=>`<h3 class="msec"><span>${title}</span>${right?`<small>${right}</small>`:''}</h3>`;
 const addLnk=(label,kind,extra)=>`<button class="lnk" data-new="${kind}"${extra?` data-x='${esc(JSON.stringify(extra))}'`:''}>+ ${label}</button>`;
 const ownTag=x=>x.owner==='shared'?' · Household':'';
-const FREQL={monthly:'Monthly',weekly:'Weekly',biweekly:'Every 2 weeks',semimonthly:'Twice a month',yearly:'Yearly',once:'One time'};
+const FREQL={monthly:'Monthly',weekly:'Weekly',biweekly:'Every 2 weeks',semimonthly:'Twice a month',yearly:'Yearly',once:'One time',custom:'Custom'};
+function perMo(x){const f=x.freq||'monthly';if(f==='custom'||x.skip?.length||x.endType==='count'||x.endType==='date'){const t=todayK();return (+x.amt||0)*occIn(x,t,key(addDays(parse(t),364))).length/12}return (+x.amt||0)*({weekly:52/12,biweekly:26/12,semimonthly:2,yearly:1/12,once:0}[f]??1)}
+function freqText(x,dflt){const f=x.freq||dflt||'monthly';let t=FREQL[f]||'Monthly';
+  if(f==='custom'){const n=Math.max(1,Math.round(+x.every||1)),u=x.evu||'month',U={day:'day',week:'week',month:'month',year:'year'}[u]||'month';
+    t=n===1?{day:'Daily',week:'Weekly',month:'Monthly',year:'Yearly'}[u]:`Every ${n} ${U}s`;
+    if(u==='month'&&x.on==='days'){const d=parseDays(x.days);if(d.length)t+=' on the '+d.map(v=>v===99?'last day':ord(v)).join(' & ')}
+    else if(u==='month'&&x.on==='nth')t+=` on the ${NTHL[+x.nth||1]} ${WDN[+x.wd||0]}`}
+  if(f!=='once'){if(x.skip?.length)t+=' · skips '+x.skip.map(m=>MON3[m]).join(', ');const e=endOf(x);if(e)t+=' · until '+shortDate(e)}
+  return t}
 const srcName=id=>{const a=id&&mGet(id);return a?a.name:''};
 const ACCTI={debit:'🏦',savings:'🐷',cash:'💵',gift:'🎁'},ACCTL={debit:'Debit',savings:'Savings',cash:'Cash',gift:'Gift money'};
 
@@ -2292,12 +2340,12 @@ function spendCard(){
 function acctCard(){
   const A=mk('acct'),C=mk('card');if(!A.length&&!C.length)return `<section class="hcd" data-card="acct">${secH('Accounts')}${emptyBtn('+ Add your bank, cash and cards','acct',{type:'debit'})}</section>`;
   const sum=L=>L.reduce((t,a)=>t+(+a.bal||0)*share(a),0),G=t=>A.filter(a=>a.type===t),owed=sum(C);
-  const grp=(id,icon,label,L,amt,cls)=>{const open=acctOpen===id;let h=`<li class="mrw${open?' open':''}" data-acx="${id}"><span class="mi">${icon}</span><span class="mt"><b>${label}</b></span><span class="ma"><span class="${cls||''}">${fm0(amt)}</span></span>${L?CHEV:''}</li>`;
-    if(open&&L)h+=L.map(a=>`<li class="mrw sub" data-bal="${a.id}"><span class="mi">${a.kind==='card'?'💳':ACCTI[a.type]||'🏦'}</span><span class="mt"><b>${esc(a.name)}</b><small>Updated ${a.upd?shortDate(a.upd):'—'} · tap to update</small></span><span class="ma">${fm(a.bal)}</span></li>`).join('');return h};
+  const grp=(id,icon,label,L,amt,cls,sub)=>{const open=acctOpen===id;let h=`<li class="mrw${open?' open':''}" data-acx="${id}"><span class="mi">${icon}</span><span class="mt"><b>${label}</b>${sub?`<small>${sub}</small>`:''}</span><span class="ma"><span class="${cls||''}">${fm0(amt)}</span></span>${L?CHEV:''}</li>`;
+    if(open&&L)h+=L.map(a=>`<li class="mrw sub" data-bal="${a.id}"><span class="mi">${a.kind==='card'?'💳':ACCTI[a.type]||'🏦'}</span><span class="mt"><b>${esc(a.name)}</b><small>${a.kind==='card'?(+a.limit>0?`Owe ${fm(a.bal)} of ${fm0(a.limit)} limit${+a.bal>+a.limit?' · <span class="neg">over limit</span>':''}`:`Owe ${fm(a.bal)} · add the limit`)+' · tap to update':`Updated ${a.upd?shortDate(a.upd):'—'} · tap to update`}</small></span><span class="ma">${a.kind==='card'?(+a.limit>0?fm(Math.max(0,a.limit-a.bal)):'—'):fm(a.bal)}</span></li>`).join('');return h};
   const cash=sum(G('debit'))+sum(G('cash'))+sum(G('gift'));
   let h='';
   if(G('debit').length)h+=grp('debit','🏦','Checking',G('debit'),sum(G('debit')));
-  if(C.length)h+=grp('card','💳','Card balance',C,owed);
+  if(C.length){const av=C.reduce((t,c)=>t+(+c.limit>0?Math.max(0,c.limit-(+c.bal||0)):0)*share(c),0);h+=grp('card','💳','Credit cards',C,av,'','available to use')}
   if(C.length&&A.length)h+=`<li class="mrw" data-go2="bank"><span class="mi">🧮</span><span class="mt"><b>Net cash</b><small>money minus what you owe on cards</small></span><span class="ma"><span class="${cash-owed<0?'neg':'pos'}">${fm0(cash-owed)}</span></span></li>`;
   for(const [t,l] of [['savings','Savings'],['cash','Cash'],['gift','Gift money']])if(G(t).length)h+=grp(t,ACCTI[t],l,G(t),sum(G(t)));
   const up=[...A,...C].map(a=>a.upd||'').sort().pop();
@@ -2356,7 +2404,7 @@ function renderBank(){
   h+=secH('💳 Credit cards',addLnk('add','card'));
   h+=C.length?`<ul class="mlist">${C.map(c=>row({icon:'💳',title:c.name,sub:`Owe ${fm(c.bal)}${+c.limit?` · limit ${fm0(c.limit)}`:''} · ${+c.apr||0}% APR · due the ${ordinal(+c.day||1)}`,amt:+c.limit?`<span class="pos">${fm0(Math.max(0,c.limit-c.bal))}</span><small>available</small>`:'',act:`<button class="mst" data-bal="${c.id}">Update</button>`,edit:c.id})).join('')}</ul>`:`<p class="mnone">None yet.</p>`;
   h+=secH('💼 Paychecks & income',addLnk('add','income'));
-  h+=I.length?`<ul class="mlist">${I.map(x=>{const n=nextOcc(x);return row({icon:x.icon||'💼',title:x.name,sub:`${FREQL[x.freq||'biweekly']}${n?' · next '+shortDate(n):''}${x.to?' · into '+esc(srcName(x.to)):''}`,amt:`<span class="pos">${fm0(x.amt)}</span>`,edit:x.id})}).join('')}</ul>`:`<p class="mnone">Add your paychecks so you can check them off when they arrive.</p>`;
+  h+=I.length?`<ul class="mlist">${I.map(x=>{const n=nextOcc(x);return row({icon:x.icon||'💼',title:x.name,sub:`${freqText(x,'biweekly')}${n?' · next '+shortDate(n):''}${x.to?' · into '+esc(srcName(x.to)):''}`,amt:`<span class="pos">${fm0(x.amt)}</span>`,edit:x.id})}).join('')}</ul>`:`<p class="mnone">Add your paychecks so you can check them off when they arrive.</p>`;
   $('#mbank').innerHTML=h;
 }
 const ordinal=n=>n+(n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th');
@@ -2366,21 +2414,33 @@ const yrs=m=>m<12?`${m} month${m===1?'':'s'}`:`${Math.floor(m/12)} yr${m>=24?'s'
 let billTab='bills';
 function renderBills(){
   const B=mk('bill'),seg=`<span class="pill mseg">${[['bills','Bills'],['school','School'],['cards','Cards'],['past','Past']].map(([v,l])=>`<button data-btab="${v}" aria-pressed="${billTab===v}">${l}</button>`).join('')}</span>`;
-  const bRow=x=>{const n=nextOcc(x)||x.due;return row({icon:x.icon||BCAT[x.cat]?.[0]||'🧾',title:x.name,sub:`${n?(isPaid(x,n)?'Paid · ':'Due ')+shortDate(n):''} · ${FREQL[x.freq||'monthly']}${x.vary?' · about':''}${ownTag(x)}`,amt:fm0(x.amt)+(x.owner==='shared'&&myShare()<1?`<small>you ${fm0((+x.amt||0)*myShare())}</small>`:''),edit:x.id})};
+  const bRow=x=>{const n=nextOcc(x)||x.due;return row({icon:x.icon||BCAT[x.cat]?.[0]||'🧾',title:x.name,sub:`${n?(isPaid(x,n)?'Paid · ':'Due ')+shortDate(n):''} · ${freqText(x)}${x.vary?' · about':''}${x.deg&&billTab!=='school'?' · '+esc(x.deg):''}${ownTag(x)}`,amt:fm0(x.amt)+(x.owner==='shared'&&myShare()<1?`<small>you ${fm0((+x.amt||0)*myShare())}</small>`:''),edit:x.id})};
   let h=seg;
   if(billTab==='bills'){
-    const regular=B.filter(x=>x.cat!=='school'),perMo=x=>(+x.amt||0)*({weekly:52/12,biweekly:26/12,semimonthly:2,yearly:1/12,once:0}[x.freq||'monthly']??1);
+    const regular=B.filter(x=>x.cat!=='school');
     h+=`<div class="mtop2"><button class="btn pri" data-new="bill">+ Add bill</button></div>`;
     const cats=[...new Set(regular.map(x=>x.cat||'other'))].sort((a,b)=>Object.keys(BCAT).indexOf(a)-Object.keys(BCAT).indexOf(b));
-    if(!regular.length)h+=`<p class="mnone">No bills yet. Add rent, electricity, internet, phone…</p>`;
-    for(const c of cats){const L=regular.filter(x=>(x.cat||'other')===c);h+=secH(`${BCAT[c]?.[0]||'🧾'} ${BCAT[c]?.[1]||'Other'}`,`${fm0(L.reduce((t,x)=>t+perMo(x),0))}/mo${c==='sub'?` · ${fm0(L.reduce((t,x)=>t+perMo(x),0)*12)}/yr`:''}`)+`<ul class="mlist">${L.map(bRow).join('')}</ul>`}
+    if(!regular.filter(x=>x.cat!=='pets').length)h+=`<p class="mnone">No bills yet. Add rent, electricity, internet, phone…</p>`;
+    // Pets always has its own group (in its usual place): pet bills plus the food / litter restock reminders from Budget
+    const petsBlock=()=>{let h='';
+      const PB=regular.filter(x=>x.cat==='pets'),SU=mk('supply');
+      h+=secH('🐾 Pets',`<button class="lnk" data-new="bill" data-x='{"cat":"pets"}'>+ bill</button> · <button class="lnk" data-new="supply">+ supply</button>`);
+      if(!PB.length&&!SU.length)h+=`<p class="mnone">Add the vet, pet insurance or meds as bills, and food or litter as supplies to get restock reminders.</p>`;
+      else h+=`<ul class="mlist">${PB.map(bRow).join('')}${SU.map(x=>{const i=supInfo(x),low=i.buy&&i.buy<=todayK();return row({icon:'🛒',title:`${x.name}${x.pet?` · ${esc(x.pet)}`:''}`,sub:`<span class="${low?'late':''}">${i.buy?'Buy by '+relDay(i.buy):'Add how much you have'}</span>${i.best?` · best at ${esc(i.best.store)}`:''}`,amt:i.best?fm(i.best.price):'',edit:x.id})}).join('')}</ul>`;
+      return h};
+    const order=[...new Set([...cats,'pets'])].sort((a,b)=>Object.keys(BCAT).indexOf(a)-Object.keys(BCAT).indexOf(b));
+    for(const c of order){if(c==='pets'){h+=petsBlock();continue}const L=regular.filter(x=>(x.cat||'other')===c);h+=secH(`${BCAT[c]?.[0]||'🧾'} ${BCAT[c]?.[1]||'Other'}`,`${fm0(L.reduce((t,x)=>t+perMo(x),0))}/mo${c==='sub'?` · ${fm0(L.reduce((t,x)=>t+perMo(x),0)*12)}/yr`:''}`)+`<ul class="mlist">${L.map(bRow).join('')}</ul>`}
   }
   if(billTab==='school'){
-    const S=B.filter(x=>x.cat==='school'),terms=[...new Set(S.map(x=>x.term||''))].sort();
+    const S=B.filter(x=>x.cat==='school'||(x.cat==='loan'&&x.deg)),degs=[...new Set(S.map(x=>x.deg||''))].sort((a,b)=>(a===''?1:0)-(b===''?1:0)||a.localeCompare(b)),showDeg=degs.some(Boolean);
+    const grpOf=x=>SCHOOLGRP[x.name]||x.grp||(x.cat==='loan'||/loan/i.test(x.name||'')?'Student loans':'Other');
     h+=`<div class="mtop2"><button class="btn pri" data-new="school">+ Add school expense</button></div>`;
     if(!S.length)h+=`<p class="mnone">Tuition, fees, books, ATI, scrubs, stethoscope, TEAS, NCLEX, background check…</p>`;
-    for(const t of terms){const L=S.filter(x=>(x.term||'')===t);h+=secH(`🎓 ${esc(t||'No semester')}`,fm0(L.reduce((s,x)=>s+(+x.amt||0),0))+' total');
-      const G=[...new Set(L.map(x=>SCHOOLGRP[x.name]||x.grp||'Other'))];for(const g of G)h+=`<p class="msub">${esc(g)}</p><ul class="mlist">${L.filter(x=>(SCHOOLGRP[x.name]||x.grp||'Other')===g).map(bRow).join('')}</ul>`}
+    for(const dg of degs){const SD=S.filter(x=>(x.deg||'')===dg),terms=[...new Set(SD.map(x=>x.term||''))].sort((a,b)=>termSort(a)-termSort(b));
+      if(showDeg)h+=`<h3 class="mdegh">🎓 ${esc(dg||'Other school costs')}</h3>`;
+      for(const t of terms){const L=SD.filter(x=>(x.term||'')===t),one=L.filter(x=>x.freq==='once').reduce((s,x)=>s+(+x.amt||0),0),mo=L.filter(x=>x.freq!=='once').reduce((s,x)=>s+perMo(x),0);
+        h+=secH(`${showDeg?'📅':'🎓'} ${esc(t||'No semester')}`,[one?fm0(one)+' total':'',mo?fm0(mo)+'/mo':''].filter(Boolean).join(' · ')||'$0');
+        const G=[...new Set(L.map(grpOf))];for(const g of G)h+=`<p class="msub">${esc(g)}</p><ul class="mlist">${L.filter(x=>grpOf(x)===g).map(bRow).join('')}</ul>`}}
   }
   if(billTab==='cards'){
     const C=mk('card');h+=`<p class="fine" style="margin-top:4px">Cards and balances are kept in Bank. Here’s what each payment should be.</p>`;
@@ -2434,7 +2494,7 @@ function renderBudget(){
 let stA=null,stB=null;
 function monthStats(ym){
   const [a,b]=monthRange(ym),P=mk('pay').filter(p=>ymOf(p.date)===ym),S=mk('spend').filter(s=>ymOf(s.date)===ym);
-  let inc=0;for(const x of mk('income'))for(const k of occIn(x,a,b,x.freq!=='once'))inc+=(x.got&&x.got[k]!=null?+x.got[k].amt||+x.got[k]||0:(k<=todayK()&&x.got?0:+x.amt||0))*share(x);
+  let inc=0;const tk=todayK();for(const x of mk('income'))for(const k of occIn(x,a,b<tk?b:tk,x.freq!=='once'))inc+=(x.got&&x.got[k]!=null?+x.got[k].amt||+x.got[k]||0:(k<=todayK()&&x.got?0:+x.amt||0))*share(x);
   const byCat={};const add=(k,v)=>byCat[k]=(byCat[k]||0)+v;
   let bills=0,cards=0,saved=0;for(const p of P){const v=+p.amt||0;if(p.cat==='card')cards+=v;else if(p.cat==='savings')saved+=v;else{bills+=v;add('b:'+(p.cat||'other'),v)}}
   let spent=0;for(const s of S){const v=(+s.amt||0)*share(s);spent+=v;add('s:'+s.cat,v)}
@@ -2473,7 +2533,7 @@ const acctOnly=()=>[{v:'',l:'— don’t add to an account'},...mk('acct').map(a
 const FREQ=[{v:'monthly',l:'Monthly'},{v:'biweekly',l:'Every 2 weeks'},{v:'weekly',l:'Weekly'},{v:'semimonthly',l:'Twice a month'},{v:'yearly',l:'Yearly'},{v:'once',l:'One time'}];
 const BCATO=()=>Object.entries(BCAT).filter(([k])=>k!=='card').map(([v,[i,l]])=>({v,l:`${i} ${l}`}));
 const SCHEMA={
-  bill:[{k:'_pre',t:'pre'},{k:'name',t:'text',l:'Name',ph:'Electricity'},[{k:'amt',t:'money',l:'Amount'},{k:'vary',t:'tog',l:'Amount changes'}],[{k:'due',t:'date',l:'Due date'},{k:'freq',t:'sel',l:'Repeats',o:FREQ}],{k:'cat',t:'sel',l:'Category',o:BCATO},{k:'term',t:'term',l:'Semester'},{k:'from',t:'sel',l:'Usually paid from',o:()=>srcOpts('— ask me each time')},{k:'owner',t:'own'}],
+  bill:[{k:'_pre',t:'pre'},{k:'name',t:'text',l:'Name',ph:'Electricity'},[{k:'amt',t:'money',l:'Amount'},{k:'vary',t:'tog',l:'Amount changes'}],{k:'cat',t:'sel',l:'Category',o:BCATO},{k:'term',t:'term'},{k:'due',t:'date',l:'Due date'},{k:'freq',t:'rep'},{k:'from',t:'sel',l:'Usually paid from',o:()=>srcOpts('— ask me each time')},{k:'owner',t:'own'}],
   card:[{k:'name',t:'text',l:'Card name',ph:'Discover'},{k:'last4',t:'text',l:'Last 4 digits (for receipts)',ph:'1823'},[{k:'bal',t:'money',l:'Balance owed'},{k:'limit',t:'money',l:'Credit limit'}],[{k:'apr',t:'num',l:'Interest (APR)',sfx:'%'},{k:'day',t:'num',l:'Due day of month',ph:'15'}],{k:'stmt',t:'money',l:'Statement balance'},{k:'how',t:'chips',l:'How I pay it',o:[{v:'min',l:'Minimum'},{v:'full',l:'In full'},{v:'plan',l:'Pay-off plan'}]},{k:'months',t:'num',l:'Pay-off plan length',sfx:'months',ph:'12'},{k:'_h',t:'cap',l:'Minimum payment rule (on your statement)'},[{k:'minPct',t:'num',l:'% of balance',sfx:'%',ph:'1'},{k:'minFloor',t:'money',l:'But at least'}],{k:'minInt',t:'tog',l:'Plus that month’s interest'},{k:'owner',t:'own'},{k:'_calc',t:'calc'}],
   income:[{k:'icon',t:'chips',o:[{v:'💼',l:'💼 Paycheck'},{v:'🎁',l:'🎁 Gift'},{v:'🧰',l:'🧰 Side job'},{v:'💵',l:'💵 Other'}]},{k:'name',t:'text',l:'Name',ph:'Paycheck'},{k:'amt',t:'money',l:'Amount (after taxes)'},[{k:'next',t:'date',l:'Next date'},{k:'freq',t:'sel',l:'Repeats',o:[{v:'biweekly',l:'Every 2 weeks'},{v:'weekly',l:'Weekly'},{v:'semimonthly',l:'Twice a month'},{v:'monthly',l:'Monthly'},{v:'once',l:'One time'}]}],{k:'to',t:'sel',l:'Usually goes into',o:acctOnly},{k:'owner',t:'own'}],
   spend:[{k:'cat',t:'chips',o:()=>mk('cat').map(c=>({v:c.id,l:`${c.icon||''} ${c.name}`}))},{k:'amt',t:'money',l:'Amount'},[{k:'date',t:'date',l:'Date'},{k:'from',t:'sel',l:'Paid with',o:()=>srcOpts('— don’t change balances')}],{k:'note',t:'text',l:'Where / what',ph:'Publix'}],
@@ -2494,7 +2554,24 @@ function fieldHTML(f,v){
   const o=typeof f.o==='function'?f.o():f.o,id='mf-'+f.k;
   switch(f.t){
     case'text':return `<label>${f.l}<input type="text" id="${id}" data-k="${f.k}" value="${esc(v??'')}" placeholder="${esc(f.ph||'')}" maxlength="60" autocomplete="off"></label>`;
-    case'term':{const terms=[...new Set([...SCH.filter(s=>s.term).map(s=>s.term),...mk('bill').map(b=>b.term).filter(Boolean)])];return `<label class="mterm">${f.l}<input type="text" id="${id}" data-k="${f.k}" value="${esc(v??'')}" placeholder="Spring A 2027" list="mTerms" maxlength="30" autocomplete="off"><datalist id="mTerms">${terms.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></label>`}
+    case'term':{const m=/^(Spring|Summer|Fall)\s*([ABC])?\s*(\d{4})?/i.exec(v||''),sea=m?m[1][0].toUpperCase()+m[1].slice(1).toLowerCase():'',ses=(m&&m[2]||'A').toUpperCase(),yr=m&&m[3]||String(new Date().getFullYear()),it=mEdit.it;
+      const degs=[...new Set(['Nursing (current)','Previous degree',...mk('bill').map(b=>b.deg).filter(Boolean)])];
+      return `<div class="mterm"><span class="cap">Semester</span><div class="mtri"><label>Term<select id="mf-_sea" data-k="_sea">${[['','No semester'],['Spring','Spring'],['Summer','Summer'],['Fall','Fall']].map(([a,b])=>`<option value="${a}"${a===sea?' selected':''}>${b}</option>`).join('')}</select></label><label class="mts">Session<select id="mf-_ses" data-k="_ses">${'ABC'.split('').map(a=>`<option${a===ses?' selected':''}>${a}</option>`).join('')}</select></label><label class="mts">Year<input type="text" inputmode="numeric" maxlength="4" id="mf-_yr" data-k="_yr" value="${esc(yr)}" placeholder="${new Date().getFullYear()}" autocomplete="off"></label></div></div>
+      <label class="mdeg"><span>Degree <small style="color:var(--mute);font-weight:600">(optional, groups loans and costs by degree)</small></span><input type="text" id="mf-deg" data-k="deg" value="${esc(it.deg||'')}" placeholder="Nursing (current)" list="mDegs" maxlength="40" autocomplete="off"><datalist id="mDegs">${degs.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></label>`}
+    case'rep':{const it=mEdit.it,f0=v||'monthly',rec=f0!=='once',f=rec?f0:'monthly',on=it.on||'same',et=it.endType||'never',sk=new Set((it.skip||[]).map(Number)),more=et!=='never'||sk.size;
+      const opt=(a,b,c)=>`<option value="${a}"${a===c?' selected':''}>${b}</option>`,rad=(k,a,b,c)=>`<label style="--c:var(--ac)"><input type="radio" name="mf-${k}" data-k="${k}" value="${a}"${a===c?' checked':''}>${b}</label>`;
+      return `<div class="mrep"><label class="chk mtog">Recurring<input type="checkbox" class="sw" role="switch" id="mf-_rec" data-k="_rec"${rec?' checked':''}></label>
+      <div class="mrepb" id="mRepB"><label>How often<select id="mf-freq" data-k="freq">${[['monthly','Monthly'],['biweekly','Every 2 weeks'],['weekly','Weekly'],['semimonthly','Twice a month'],['yearly','Yearly'],['custom','Custom (more specific)…']].map(([a,b])=>opt(a,b,f)).join('')}</select></label>
+      <div id="mCus" class="mcus"><div class="two"><label>Every<input type="text" inputmode="numeric" id="mf-every" data-k="every" data-t="n" value="${esc(it.every||1)}" maxlength="3" autocomplete="off"></label><label>&nbsp;<select id="mf-evu" data-k="evu">${[['day','days'],['week','weeks'],['month','months'],['year','years']].map(([a,b])=>opt(a,b,it.evu||'month')).join('')}</select></label></div>
+        <div id="mOn"><span class="cap">On</span><div class="chips mch2" role="radiogroup">${rad('on','same','Same day as due date',on)}${rad('on','days','Exact days',on)}${rad('on','nth','A weekday',on)}</div></div>
+        <label id="mOnDays">Days of the month<input type="text" id="mf-days" data-k="days" value="${esc(it.days||'')}" placeholder="1, 15  ·  or: last" maxlength="40" autocomplete="off"><small class="fine">Separate with commas. Type “last” for the last day of the month.</small></label>
+        <div class="two" id="mOnNth"><label>Which<select id="mf-nth" data-k="nth">${[1,2,3,4,5].map(n=>opt(String(n),n===5?'Last':NTHL[n],String(it.nth||1))).join('')}</select></label><label>Day<select id="mf-wd" data-k="wd">${WDN.map((w,i)=>opt(String(i),w,String(it.wd??parse(it.due||todayK()).getDay()))).join('')}</select></label></div></div>
+      <details class="mmore"${more?' open':''}><summary>More options</summary>
+        <span class="cap">Ends</span><div class="chips mch2" role="radiogroup">${rad('endType','never','Never',et)}${rad('endType','count','After # of payments',et)}${rad('endType','date','On a date',et)}</div>
+        <label id="mEndN">Number of payments<input type="text" inputmode="numeric" id="mf-endN" data-k="endN" data-t="n" value="${esc(it.endN||'')}" placeholder="12" maxlength="4" autocomplete="off"></label>
+        <label id="mEndD">Last payment on or before<input type="date" id="mf-endD" data-k="endD" value="${esc(it.endD||'')}"></label>
+        <span class="cap">Skip these months</span><div class="chips mch2 mskip">${MON3.map((m,i)=>`<label style="--c:var(--ac)"><input type="checkbox" data-skip="${i}"${sk.has(i)?' checked':''}>${m}</label>`).join('')}</div>
+      </details></div></div>`}
     case'money':return `<label>${f.l}<span class="mon"><i>$</i><input type="text" class="mny" inputmode="decimal" id="${id}" data-k="${f.k}" data-t="n" value="${v!==undefined&&v!==''&&v!=null?(+v).toFixed(2):''}" placeholder="0.00" autocomplete="off"></span></label>`;
     case'num':return `<label>${f.l}<span class="mon"><input type="text" inputmode="decimal" id="${id}" data-k="${f.k}" data-t="n" value="${esc(v??'')}" placeholder="${esc(f.ph||'')}" autocomplete="off">${f.sfx?`<em>${f.sfx}</em>`:''}</span></label>`;
     case'date':return `<label>${f.l}<input type="date" id="${id}" data-k="${f.k}" value="${esc(v||'')}"></label>`;
@@ -2524,10 +2601,17 @@ function openM(kind,item,extra,opt){
   mShow();mCalc();openSheet($('#mSheet'));
   const first=opt.focus||(isNew?'name':null);if(first)setTimeout(()=>{const el=$('#mf-'+first)||$('#mf-amt');if(el?.classList.contains('padin'))openPad(el);else{el?.focus();if(!isNew)el?.select?.()}},90);
 }
-function mShow(){const term=$('#mBody .mterm');if(term){const c=$('#mf-cat');term.hidden=c&&c.value!=='school'}const mo=$('#mf-months');if(mo){const h=$('#mBody input[data-k=how]:checked');mo.closest('label').hidden=!h||h.value!=='plan'}}
+function mShow(){const c=$('#mf-cat'),cv=c?c.value:'';const term=$('#mBody .mterm');if(term){term.hidden=!!c&&cv!=='school';const s=$('#mf-_sea');$$('#mBody .mts').forEach(l=>l.hidden=!s||!s.value)}
+  const dg=$('#mBody .mdeg');if(dg)dg.hidden=!!c&&cv!=='school'&&cv!=='loan';
+  const rb=$('#mRepB');if(rb){const rec=$('#mf-_rec').checked,f=$('#mf-freq').value,u=$('#mf-evu').value,on=$('#mBody input[data-k=on]:checked')?.value||'same',et=$('#mBody input[data-k=endType]:checked')?.value||'never';
+    rb.hidden=!rec;$('#mCus').hidden=f!=='custom';$('#mOn').hidden=u!=='month';$('#mOnDays').hidden=u!=='month'||on!=='days';$('#mOnNth').hidden=u!=='month'||on!=='nth';
+    $('#mEndN').hidden=et!=='count';$('#mEndD').hidden=et!=='date';const dl=$('#mf-due')?.closest('label');if(dl)dl.firstChild.textContent=rec?'First due date':'Due date'}const mo=$('#mf-months');if(mo){const h=$('#mBody input[data-k=how]:checked');mo.closest('label').hidden=!h||h.value!=='plan'}}
 function readM(){
   const o={...mEdit.it};
   for(const el of $$('#mBody [data-k]')){const k=el.dataset.k;if(el.type==='radio'){if(el.checked)o[k]=el.value}else if(el.type==='checkbox')o[k]=el.checked;else o[k]=el.dataset.t==='n'?(el.value.trim()===''?'':num(el.value)):el.value.trim()}
+  if($('#mRepB')){if(!o._rec)o.freq='once';o.skip=$$('#mBody input[data-skip]:checked').map(i=>+i.dataset.skip);if(o.freq!=='custom'){delete o.on;delete o.days;delete o.nth;delete o.wd}else{o.every=Math.max(1,Math.round(+o.every||1));o.nth=+o.nth||1;o.wd=+o.wd||0}
+    if(o.endType!=='count')delete o.endN;if(o.endType!=='date')delete o.endD;if(o.freq==='once'){o.skip=[];o.endType='never'}}
+  if('_sea' in o){o.term=o.cat==='school'&&o._sea?`${o._sea} ${o._ses||'A'} ${o._yr||''}`.trim():'';if(o.cat!=='school'&&o.cat!=='loan')o.deg=''}
   if(mEdit.kind==='supply')o.prices=$$('#mPrices .mpr').map(r=>({store:r.querySelector('[data-p=store]').value.trim(),price:num(r.querySelector('[data-p=price]').value),size:num(r.querySelector('[data-p=size]').value)||num(o.size)})).filter(p=>p.store||p.price);
   return o;
 }
@@ -2569,6 +2653,11 @@ async function saveM(e){
   e.preventDefault();const k=mEdit.kind,o=readM(),err=$('#mErr');
   if(['bill','card','income','cat','goal','acct','supply','pay'].includes(k)&&!String(o.name||'').trim()){err.textContent='Please add a name.';return}
   if(['bill','income','spend','markpaid','got','gadd','pay'].includes(k)&&!(+o.amt>0)){err.textContent='Please enter an amount.';return}
+  if(k==='bill'&&o.cat==='school'&&o._sea&&!/^\d{4}$/.test(o._yr||'')){err.textContent='Please type the semester year (for example 2027).';return}
+  if(k==='bill'&&o.freq==='custom'&&o.evu==='month'&&o.on==='days'&&!parseDays(o.days).length){err.textContent='Type which days of the month (for example 1, 15 or last).';return}
+  if(k==='bill'&&o.endType==='count'&&!(+o.endN>=1)){err.textContent='How many payments until it ends?';return}
+  if(k==='bill'&&o.endType==='date'&&!o.endD){err.textContent='Pick the date it ends.';return}
+  if(k==='bill'&&o.freq!=='once'&&o.skip?.length===12){err.textContent='You can’t skip every month.';return}
   if(k==='supply'&&!(+o.useAmt>0)){err.textContent='How much do you use? (for example 3 L every 2 days)';return}
   if(mEdit.save){const [msg,undo]=mEdit.save(o);closeSheet($('#mSheet'));render();toast(msg,'Undo',()=>{undo();render()});return}
   if(k==='gadd'){const g=mGet(o.id);const before=snap([g.id,o.from]);g.saved=r2((+g.saved||0)+o.amt);mPut(g);
@@ -2710,7 +2799,7 @@ async function showReceipt(id){const d=await rcGet(id);if(!d){toast('The photo i
 $('#rcView').addEventListener('click',()=>closeSheet($('#rcView')));
 $('#mBody').addEventListener('click',e=>{const b=e.target.closest('[data-rcview]');if(b){e.preventDefault();showReceipt(b.dataset.rcview)}});
 // cards and accounts know their last 4 digits, so receipts can be matched (filled in for the imported cards)
-{let ch=false;for(const [i,d] of [['imp-card-amzn','1823'],['imp-card-disc','8189']]){const c=mGet(i);if(c&&!c.last4&&!c._l4){c.last4=d;mPut(c);ch=true}}}
+{let ch=false;for(const [i,d] of [['imp-card-amzn','1823'],['imp-card-disc','8189']]){const c=mGet(i);if(c&&!c.last4&&!c._l4){c.last4=d;mPut(c);ch=true}}{const c=mGet('imp-card-disc');if(c&&!(+c.limit>0)&&!c._lim){c.limit=1500;c._lim=1;mPut(c);ch=true}}}
 
 // ---------- cancel a recurring bill / end an income, and Recently removed ----------
 $('#mnCan').addEventListener('click',()=>{const it=mEdit.orig;if(!it)return;closeSheet($('#mSheet'));const back=clone(it),how=it.kind==='income'?'ended':'cancelled';
@@ -2889,11 +2978,12 @@ const SETI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 function navIcon(v){return v==='removed'?RMI:v==='settings'?SETI:($(`.tabs [data-go="${v}"] svg`)?.outerHTML||'')}
 $('#snav').innerHTML=[...TABS,'removed','settings'].map(v=>`<button type="button" class="snb" data-go="${v}" title="${TABL[v]||XL[v]}">${navIcon(v)}<span>${TABL[v]||XL[v]}</span></button>`).join('');
 $('#snav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
-const WIDE=matchMedia('(min-width: 900px)');
-function layoutMode(){const w=WIDE.matches,r=document.documentElement;r.classList.toggle('wide',w);r.classList.toggle('sbc',w&&!!lsGet('mycal.sbc',false));
+const WIDE=matchMedia('(hover: hover) and (pointer: fine), (min-width: 900px)');   // computers always get the website layout, at any window size
+let sbOpenNarrow=false;
+function layoutMode(){const w=WIDE.matches,r=document.documentElement,narrow=innerWidth<760;if(!narrow)sbOpenNarrow=false;r.classList.toggle('wide',w);r.classList.toggle('sbc',w&&(narrow?!sbOpenNarrow:!!lsGet('mycal.sbc',false)));
   const d=$('#drawer');if(w){d.removeAttribute('inert');d.classList.remove('on');$('#scrim').classList.remove('on');renderWho()}else d.setAttribute('inert','')}
-WIDE.addEventListener?.('change',layoutMode);layoutMode();
-$('#sbTog').addEventListener('click',()=>{lsSet('mycal.sbc',!lsGet('mycal.sbc',false));layoutMode()});
+WIDE.addEventListener?.('change',layoutMode);layoutMode();{let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layoutMode,120)})}
+$('#sbTog').addEventListener('click',()=>{if(innerWidth<760)sbOpenNarrow=!sbOpenNarrow;else lsSet('mycal.sbc',!lsGet('mycal.sbc',false));layoutMode()});
 $('#vPrev').addEventListener('click',()=>step(-1));$('#vNext').addEventListener('click',()=>step(1));
 $('#vToday').addEventListener('click',()=>goToday());$('#vTitle').addEventListener('click',()=>goToday());
 try{render()}catch(_){}
