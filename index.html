@@ -151,9 +151,9 @@ button{cursor:pointer}
 svg{flex:none}
 .app{position:fixed;left:0;right:0;top:0;height:100vh;height:100dvh;height:var(--vh,100dvh);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background-color:var(--bg);background-image:var(--bgimg);background-size:var(--bgsize,auto);overflow:hidden}
 /* Header */
-.top{position:relative;z-index:5;background:var(--hd);background-image:var(--hdimg);background-size:var(--hdsize,auto);background-repeat:var(--hdrep,no-repeat);background-position:var(--hdpos,0 0);color:var(--hdi);padding:calc(env(safe-area-inset-top,0px) + 0px) max(6px,env(safe-area-inset-right,0px)) 0 max(6px,env(safe-area-inset-left,0px))}
+.top{position:relative;z-index:5;background:var(--hd);background-image:var(--hdimg);background-size:var(--hdsize,auto);background-repeat:var(--hdrep,no-repeat);background-position:var(--hdpos,0 0);color:var(--hdi);padding:calc(env(safe-area-inset-top,0px) + 8px) max(6px,env(safe-area-inset-right,0px)) 0 max(6px,env(safe-area-inset-left,0px))}
 .top{border-bottom:var(--hdb,0)}
-.top::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 0px);background:var(--sbar);z-index:2;pointer-events:none}
+.top::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 8px);background:var(--sbar);z-index:2;pointer-events:none}
 .row1{display:flex;align-items:center;gap:2px;height:44px;position:relative;z-index:1}
 .ib{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--hdi);display:grid;place-items:center;flex:none;transition:background .15s,transform .15s}
 .ib:active{transform:scale(.9)}
@@ -192,7 +192,7 @@ svg{flex:none}
 #v-schedule{position:relative}
 @keyframes fade{from{opacity:0}}
 /* Tabs */
-.tabs{display:grid;grid-template-columns:repeat(6,1fr);align-items:center;background:var(--tab);border-top:1px solid var(--line);padding:4px max(8px,env(safe-area-inset-right,0px)) max(6px,calc(env(safe-area-inset-bottom,0px) - 10px)) max(8px,env(safe-area-inset-left,0px))}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);align-items:center;background:var(--tab);border-top:1px solid var(--line);padding:4px max(8px,env(safe-area-inset-right,0px)) max(6px,calc(env(safe-area-inset-bottom,0px) - 24px)) max(8px,env(safe-area-inset-left,0px))}
 .tabs button{height:54px;border:0;background:none;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.7rem;font-weight:600}
 .tabs button span{display:grid;place-items:center;width:min(52px,100%);height:30px;border-radius:15px;transition:background .25s,transform .25s}
 .tabs svg{width:22px;height:22px}
@@ -547,7 +547,7 @@ textarea{height:64px;padding:10px 12px;resize:vertical}
 /* ===== Theme personalities: decoration layers (off unless a theme turns them on) ===== */
 .fx,.hfx{display:none;pointer-events:none}
 .fx{position:absolute;inset:0;z-index:0;overflow:hidden}
-.hfx{position:absolute;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top,0px) + 0px);z-index:0;overflow:hidden}
+.hfx{position:absolute;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:0;overflow:hidden}
 .fx i{position:absolute;display:none}
 
 /* ===== NURSING SCRUBS: monitor + patient chart ===== */
@@ -785,6 +785,7 @@ textarea{height:64px;padding:10px 12px;resize:vertical}
 .swbg.l .sr{display:none}.swbg.r .sl{display:none}.swbg.l{justify-content:flex-end}
 /* bottom bar: 4 picked + More */
 .tabs{grid-template-columns:repeat(5,1fr)}
+[data-tabs=both] .tabs,[data-tabs=words] .tabs{padding-bottom:max(6px,calc(env(safe-area-inset-bottom,0px) - 18px))}
 .tabs button[hidden]{display:none}
 .tabs button{position:relative}
 .tabs button[aria-current=page]::before{content:"";position:absolute;top:-5px;left:16%;right:16%;height:3px;border-radius:0 0 3px 3px;background:var(--ac)}
@@ -859,7 +860,7 @@ textarea{height:64px;padding:10px 12px;resize:vertical}
           <div class="opt"><span class="ol">Restore from backup<small>Adds events and calendars from a saved file</small></span><button class="obtn" id="bkLoad">Choose file</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
         </div>
         <p class="fine status"></p>
-        <p class="fine">Kyro · version 11.6</p>
+        <p class="fine">Kyro · version 11.7</p>
       </div>
     </section>
   </main>
