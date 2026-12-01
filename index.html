@@ -38,7 +38,7 @@ html,body{overflow:hidden;overscroll-behavior:none}
 .app{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .app input,.app textarea{-webkit-user-select:text;user-select:text}
 #v-month,#v-week,#v-day{position:relative;overflow:hidden}
-.app[data-view=home] #v-home,.app[data-view=bank] #v-bank,.app[data-view=bills] #v-bills,.app[data-view=budget] #v-budget,.app[data-view=stats] #v-stats{display:flex}
+.app[data-view=home] #v-home,.app[data-view=bank] #v-bank,.app[data-view=bills] #v-bills,.app[data-view=budget] #v-budget,.app[data-view=stats] #v-stats,.app[data-view=removed] #v-removed{display:flex}
 .app[data-view=bank] .ttl svg,.app[data-view=stats] .ttl svg,.app[data-view=bank] .nb,.app[data-view=stats] .nb{display:none}
 #searchBtn{display:none!important}.dcal{display:none}
 .app[data-view=home] .ttl svg,.app[data-view=bills] .ttl svg,.app[data-view=budget] .ttl svg,.app[data-view=home] .nb,.app[data-view=bills] .nb,.app[data-view=budget] .nb{display:none}
@@ -827,6 +827,51 @@ html.wide .vt{pointer-events:none}
 html.wide.sbc .dhd{justify-content:center;padding-left:0;padding-right:0}
 html.wide.sbc .dhd img,html.wide.sbc .dhd .dname,html.wide.sbc .snb span,html.wide.sbc .who{display:none}
 html.wide.sbc .snb{justify-content:center;padding:0}
+
+/* v12.2: a little room under the status bar on the phone; the header color fades into the page */
+html:not(.wide):not([data-skin=nursing]) .top{padding-bottom:30px}
+.app{--fadeTo:var(--bg)}
+.app[data-view=bank],.app[data-view=bills],.app[data-view=budget],.app[data-view=stats],.app[data-view=removed]{--fadeTo:var(--pg)}
+html:not(.wide):not([data-skin=nursing]) .app:not([data-view=home]) .top{background-image:linear-gradient(to bottom,transparent 0,transparent calc(100% - 30px),var(--fadeTo) 100%),var(--hdimg,none);border-bottom:0}
+
+.top::before{height:calc(env(safe-area-inset-top,0px) + 28px);background:linear-gradient(var(--sbar) 0,var(--sbar) calc(100% - 28px),color-mix(in srgb,var(--sbar) 0%,transparent) 100%)}
+
+html:not(.wide):not([data-skin=nursing]):not([data-skin=woods]) .app[data-view=home] .top{background-image:linear-gradient(to bottom,transparent 0,transparent 35%,var(--hd) 100%),var(--hdimg,none);border-bottom:0}
+
+.del.can{border-color:color-mix(in srgb,var(--mute) 45%,var(--line));color:var(--ink);margin-bottom:8px}
+.rmg{margin-top:12px}
+.rmg>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--cd);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:20px;cursor:pointer}
+.rmg>summary::-webkit-details-marker{display:none}
+.rmg>summary .mt{flex:1;min-width:0}.rmg>summary small{display:block;color:var(--mute);font-size:.8rem}
+.rmg>summary .chev{width:20px;height:20px;color:var(--mute);transition:transform .2s}
+.rmg[open]>summary{border-radius:20px 20px 0 0;border-bottom:0}.rmg[open]>summary .chev{transform:rotate(180deg)}
+.rmg[open]>.mlist{border-radius:0 0 20px 20px;margin-top:0}
+.rmc{min-width:26px;height:24px;padding:0 8px;border-radius:12px;background:var(--sf2);display:grid;place-items:center;font-weight:700;font-size:.8rem}
+.rst{display:inline-block;padding:1px 7px;border-radius:8px;font-weight:700;font-size:.72rem;background:var(--sf2)}
+.rst.cancelled,.rst.ended{background:color-mix(in srgb,var(--ev-orange) 22%,transparent);color:var(--ink)}
+.rst.deleted{background:color-mix(in srgb,#ef4f3c 20%,transparent);color:var(--ink)}
+
+.hscan{display:flex;justify-content:flex-end;margin:0 2px 8px}
+.scanb{width:42px;height:42px;border-radius:50%;border:0;display:grid;place-items:center;background:color-mix(in srgb,#fff 22%,transparent);color:#fff;padding:0}
+.scanb svg{width:22px;height:22px}
+#v-home:not(.band) .scanb{background:var(--cd);color:var(--ink);border:1px solid var(--line)}
+.padsh{padding-bottom:max(18px,env(safe-area-inset-bottom,0px))}
+.padt{text-align:center;color:var(--mute);font-weight:600;margin:4px 0 0}
+.padbig{text-align:center;font:800 calc(2.8rem*var(--ds,1))/1.1 var(--fd);margin:6px 0 2px;letter-spacing:-.02em}
+.padwas{text-align:center;color:var(--mute);font-size:.85rem;margin:0 0 12px;min-height:1.2em}
+.padkeys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.padkeys button{height:58px;border:0;border-radius:14px;background:var(--sf);color:var(--ink);font:600 1.5rem var(--fb)}
+.padkeys button:active{background:var(--sf2)}
+.padact{display:flex;gap:10px;margin-top:12px}.padact .btn{flex:1;height:48px}
+input.padin{cursor:pointer;caret-color:transparent}
+.rcbox{display:flex;gap:12px;align-items:flex-start;background:var(--sf);border-radius:14px;padding:10px;margin-bottom:10px}
+.rcbox img{width:72px;height:96px;object-fit:cover;border-radius:8px;flex:none}
+.rcbox p{margin:0 0 6px;font-size:.88rem;color:#c2410c}.rcbox p.ok{color:var(--ev-green)}
+label.warn input,div.warn select,label.warn select{outline:2px solid #f59e0b;outline-offset:1px}
+.rcb{padding:22px 20px max(22px,env(safe-area-inset-bottom,0px))}.rcb p{margin:0 0 12px;font-weight:600;text-align:center}
+.rcp{height:8px;border-radius:4px;background:var(--sf2);overflow:hidden}.rcp i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+#rcView{padding:0;border:0;background:transparent;max-width:96vw;max-height:92vh}#rcView img{max-width:96vw;max-height:90vh;border-radius:12px;display:block}
+.btn.rcv{width:100%;margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -855,6 +900,7 @@ html.wide.sbc .snb{justify-content:center;padding:0}
     <section class="view mview" id="v-home" aria-label="Money"><div class="mpage" id="mhome"></div></section>
     <section class="view mview" id="v-bank" aria-label="Bank"><div class="mpage" id="mbank"></div></section>
     <section class="view mview" id="v-stats" aria-label="Statistics"><div class="mpage" id="mstats"></div></section>
+    <section class="view mview" id="v-removed" aria-label="Recently removed"><div class="mpage" id="mremoved"></div></section>
     <section class="view mview" id="v-bills" aria-label="Bills"><div class="mpage" id="mbills"></div></section>
     <section class="view mview" id="v-budget" aria-label="Budget"><div class="mpage" id="mbudget"></div></section>
     <section class="view" id="v-schedule" aria-label="Schedule"><div class="sch" id="sch"></div></section>
@@ -897,7 +943,7 @@ html.wide.sbc .snb{justify-content:center;padding:0}
           <div class="opt"><span class="ol">Restore or import<small>Adds events, calendars and money from a backup or import file</small></span><button class="obtn" id="bkLoad">Choose file</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
         </div>
         <p class="fine status"></p>
-        <p class="fine">Kyro · version 12.1</p>
+        <p class="fine">Kyro · version 12.4</p>
       </div>
     </section>
   </main>
@@ -1019,12 +1065,17 @@ html.wide.sbc .snb{justify-content:center;padding:0}
 </dialog>
 
 <dialog id="moreSheet" aria-label="More"><div class="sh"><div class="grab"></div><div class="fh"><span style="width:60px"></span><h3>More</h3><button type="button" class="obtn" id="moreDone">Done</button></div><ul class="mlist" id="moreList"></ul><div class="mwho"><p class="dsec">Whose money</p><span class="pill whop" id="whoPill2" role="group" aria-label="Whose money"></span></div></div></dialog>
+<dialog id="padSheet" aria-labelledby="padT"><div class="sh padsh"><div class="grab"></div><p class="padt" id="padT">Amount</p><div class="padbig" id="padBig">$0.00</div><p class="padwas" id="padWas"></p><div class="padkeys" id="padKeys"></div><div class="padact"><button type="button" class="btn" id="padCancel">Cancel</button><button type="button" class="btn pri" id="padDone">Done</button></div></div></dialog>
+<dialog id="rcBusy" aria-label="Reading the receipt"><div class="sh rcb"><p id="rcMsg">Reading the receipt…</p><div class="rcp"><i id="rcBar"></i></div></div></dialog>
+<dialog id="rcView" aria-label="Receipt photo"><img id="rcImg" alt="Receipt photo"></dialog>
+<input type="file" accept="image/*" id="rcIn" hidden>
 <dialog id="mSheet" aria-labelledby="mTitle">
   <form class="sh" id="mForm" novalidate>
     <div class="grab"></div>
     <div class="fh"><button type="button" class="obtn" id="mCancel">Cancel</button><h3 id="mTitle">New bill</h3><button type="submit" class="obtn">Save</button></div>
     <div class="mbody" id="mBody"></div>
     <p class="err" id="mErr" role="alert"></p>
+    <button type="button" class="del can" id="mnCan">Mark as cancelled</button>
     <button type="button" class="del" id="mnDel">Delete</button>
   </form>
 </dialog>
@@ -1249,7 +1300,7 @@ const weekStartOf=d=>addDays(d,-((d.getDay()-S.weekStart+7)%7));
 function setTitle(){
   const d=parse(sel),cy=new Date().getFullYear();let t;
   if(view==='settings')t='Settings';
-  else if(view==='home')t='Home';else if(view==='bank')t='Bank';else if(view==='bills')t='Bills';else if(view==='budget')t='Budget';else if(view==='stats')t='Statistics';
+  else if(view==='home')t='Home';else if(view==='bank')t='Bank';else if(view==='bills')t='Bills';else if(view==='budget')t='Budget';else if(view==='stats')t='Statistics';else if(view==='removed')t='Recently removed';
   else if(view==='schedules')t=schedKind==='school'?'School schedule':'Work schedule';
   else if(view==='week'){const a=weekStartOf(d),b=addDays(a,6);t=a.getMonth()===b.getMonth()?MONTHS[a.getMonth()]:`${MON3[a.getMonth()]} – ${MON3[b.getMonth()]}`;if(b.getFullYear()!==cy)t+=' '+b.getFullYear()}
   else if(view==='schedule')t=$('#tMain').dataset.sched||MONTHS[d.getMonth()];
@@ -1576,7 +1627,7 @@ function render(){
   $$('#vsw [data-go]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===view));
   try{applyTabs()}catch(e){}
   setTitle();
-  if(view==='home')renderHome();else if(view==='bank')renderBank();else if(view==='bills')renderBills();else if(view==='budget')renderBudget();else if(view==='stats')renderStats();else if(view==='month')renderMonth();else if(view==='week')renderWeek();else if(view==='day')renderDay();else if(view==='schedule')renderSchedule();else if(view==='schedules')renderSched();else if(view==='search')renderSearch();else renderSettings();
+  if(view==='home')renderHome();else if(view==='bank')renderBank();else if(view==='bills')renderBills();else if(view==='budget')renderBudget();else if(view==='stats')renderStats();else if(view==='removed')renderRemoved();else if(view==='month')renderMonth();else if(view==='week')renderWeek();else if(view==='day')renderDay();else if(view==='schedule')renderSchedule();else if(view==='schedules')renderSched();else if(view==='search')renderSearch();else renderSettings();
   if($('#pick').classList.contains('on'))renderPick();
   if($('#drawer').classList.contains('on'))renderCals();
   if($('#peek').open)fillPeek();
@@ -2070,7 +2121,7 @@ for(const id of ['#wkTl','#dayTl']){const box=$(id);let lp=null,y0=0,x0=0,md=nul
 for(const t of ['gesturestart','gesturechange','gestureend'])document.addEventListener(t,e=>e.preventDefault(),{passive:false});
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 // ===================== Money: home, bank, bills, budget, stats =====================
-const CALV=['month','week','day','schedule'],MONEYV=['home','bank','bills','budget','stats'];
+const CALV=['month','week','day','schedule'],MONEYV=['home','bank','bills','budget','stats','removed'];
 const CUR=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
 const fm=n=>CUR.format(Math.round((+n||0)*100)/100);
 const fm0=n=>{const v=Math.round((+n||0)*100)/100;return Number.isInteger(v)?CUR.format(v).replace(/\.00$/,''):CUR.format(v)};
@@ -2097,7 +2148,7 @@ const MALL=()=>[...MS,...MP];
 const mGet=id=>MALL().find(x=>x.id===id);
 function mPut(it){MS=MS.filter(x=>x.id!==it.id);MP=MP.filter(x=>x.id!==it.id);(it.owner==='shared'?MS:MP).push(it);saveMoney()}
 function mDel(id){MS=MS.filter(x=>x.id!==id);MP=MP.filter(x=>x.id!==id);saveMoney()}
-const mk=k=>MALL().filter(x=>x.kind===k);
+const mk=k=>MALL().filter(x=>x.kind===k&&!x.removed);
 const share=it=>it.owner==='shared'?myShare():1;
 const todayK=()=>key(new Date());
 const ymOf=k=>(k||'').slice(0,7);
@@ -2262,6 +2313,7 @@ function budCard(){
 }
 function renderHome(){
   const D=dues(),W=WIN(),hid=hiddenCards(),t=todayK(),out=[];
+  out.push(`<div class="hscan"><button type="button" class="scanb" id="scanBtn" aria-label="Scan a receipt" title="Scan a receipt">${CAMI}</button></div>`);
   if(!hid.includes('spend'))out.push(spendCard());
   if(!hid.includes('due')){
     const tot=D.now.reduce((s,d)=>s+d.amt*share(d.x),0);
@@ -2291,7 +2343,7 @@ function renderHome(){
 function mRemove(it){
   if(!it)return;if(it.kind==='pay')return unpay(it.id);
   const back=clone(it),touched=it.kind==='spend'&&it.from?snap([it.from]):[];if(it.kind==='spend'&&it.from)adjSrc(it.from,+it.amt||0);
-  mDel(it.id);render();toast(`Deleted ${it.name||it.note||'it'}`,'Undo',()=>{mPut(back);touched.forEach(mPut);render()});
+  mPut({...it,removed:{how:'deleted',at:todayK()}});render();toast(`Deleted ${it.name||it.note||'it'}`,'Undo',()=>{mPut(back);touched.forEach(mPut);render()});
 }
 
 // ---------- BANK: balances you can update ----------
@@ -2422,12 +2474,12 @@ const FREQ=[{v:'monthly',l:'Monthly'},{v:'biweekly',l:'Every 2 weeks'},{v:'weekl
 const BCATO=()=>Object.entries(BCAT).filter(([k])=>k!=='card').map(([v,[i,l]])=>({v,l:`${i} ${l}`}));
 const SCHEMA={
   bill:[{k:'_pre',t:'pre'},{k:'name',t:'text',l:'Name',ph:'Electricity'},[{k:'amt',t:'money',l:'Amount'},{k:'vary',t:'tog',l:'Amount changes'}],[{k:'due',t:'date',l:'Due date'},{k:'freq',t:'sel',l:'Repeats',o:FREQ}],{k:'cat',t:'sel',l:'Category',o:BCATO},{k:'term',t:'term',l:'Semester'},{k:'from',t:'sel',l:'Usually paid from',o:()=>srcOpts('— ask me each time')},{k:'owner',t:'own'}],
-  card:[{k:'name',t:'text',l:'Card name',ph:'Discover'},[{k:'bal',t:'money',l:'Balance owed'},{k:'limit',t:'money',l:'Credit limit'}],[{k:'apr',t:'num',l:'Interest (APR)',sfx:'%'},{k:'day',t:'num',l:'Due day of month',ph:'15'}],{k:'stmt',t:'money',l:'Statement balance'},{k:'how',t:'chips',l:'How I pay it',o:[{v:'min',l:'Minimum'},{v:'full',l:'In full'},{v:'plan',l:'Pay-off plan'}]},{k:'months',t:'num',l:'Pay-off plan length',sfx:'months',ph:'12'},{k:'_h',t:'cap',l:'Minimum payment rule (on your statement)'},[{k:'minPct',t:'num',l:'% of balance',sfx:'%',ph:'1'},{k:'minFloor',t:'money',l:'But at least'}],{k:'minInt',t:'tog',l:'Plus that month’s interest'},{k:'owner',t:'own'},{k:'_calc',t:'calc'}],
+  card:[{k:'name',t:'text',l:'Card name',ph:'Discover'},{k:'last4',t:'text',l:'Last 4 digits (for receipts)',ph:'1823'},[{k:'bal',t:'money',l:'Balance owed'},{k:'limit',t:'money',l:'Credit limit'}],[{k:'apr',t:'num',l:'Interest (APR)',sfx:'%'},{k:'day',t:'num',l:'Due day of month',ph:'15'}],{k:'stmt',t:'money',l:'Statement balance'},{k:'how',t:'chips',l:'How I pay it',o:[{v:'min',l:'Minimum'},{v:'full',l:'In full'},{v:'plan',l:'Pay-off plan'}]},{k:'months',t:'num',l:'Pay-off plan length',sfx:'months',ph:'12'},{k:'_h',t:'cap',l:'Minimum payment rule (on your statement)'},[{k:'minPct',t:'num',l:'% of balance',sfx:'%',ph:'1'},{k:'minFloor',t:'money',l:'But at least'}],{k:'minInt',t:'tog',l:'Plus that month’s interest'},{k:'owner',t:'own'},{k:'_calc',t:'calc'}],
   income:[{k:'icon',t:'chips',o:[{v:'💼',l:'💼 Paycheck'},{v:'🎁',l:'🎁 Gift'},{v:'🧰',l:'🧰 Side job'},{v:'💵',l:'💵 Other'}]},{k:'name',t:'text',l:'Name',ph:'Paycheck'},{k:'amt',t:'money',l:'Amount (after taxes)'},[{k:'next',t:'date',l:'Next date'},{k:'freq',t:'sel',l:'Repeats',o:[{v:'biweekly',l:'Every 2 weeks'},{v:'weekly',l:'Weekly'},{v:'semimonthly',l:'Twice a month'},{v:'monthly',l:'Monthly'},{v:'once',l:'One time'}]}],{k:'to',t:'sel',l:'Usually goes into',o:acctOnly},{k:'owner',t:'own'}],
   spend:[{k:'cat',t:'chips',o:()=>mk('cat').map(c=>({v:c.id,l:`${c.icon||''} ${c.name}`}))},{k:'amt',t:'money',l:'Amount'},[{k:'date',t:'date',l:'Date'},{k:'from',t:'sel',l:'Paid with',o:()=>srcOpts('— don’t change balances')}],{k:'note',t:'text',l:'Where / what',ph:'Publix'}],
   cat:[[{k:'icon',t:'text',l:'Emoji',ph:'🛒'},{k:'name',t:'text',l:'Name',ph:'Groceries'}],{k:'limit',t:'money',l:'Monthly limit'},{k:'owner',t:'own'}],
   goal:[[{k:'icon',t:'text',l:'Emoji',ph:'🎯'},{k:'name',t:'text',l:'Goal',ph:'Emergency fund'}],[{k:'target',t:'money',l:'Target'},{k:'saved',t:'money',l:'Saved so far'}],{k:'by',t:'date',l:'Reach it by'},{k:'owner',t:'own'},{k:'_calc',t:'calc'}],
-  acct:[{k:'type',t:'chips',o:[{v:'debit',l:'🏦 Debit'},{v:'savings',l:'🐷 Savings'},{v:'cash',l:'💵 Cash'},{v:'gift',l:'🎁 Gift money'}]},{k:'name',t:'text',l:'Name',ph:'Chase checking'},{k:'bal',t:'money',l:'Balance now'},{k:'owner',t:'own'}],
+  acct:[{k:'type',t:'chips',o:[{v:'debit',l:'🏦 Debit'},{v:'savings',l:'🐷 Savings'},{v:'cash',l:'💵 Cash'},{v:'gift',l:'🎁 Gift money'}]},{k:'name',t:'text',l:'Name',ph:'Chase checking'},{k:'bal',t:'money',l:'Balance now'},{k:'last4',t:'text',l:'Debit card last 4 digits (for receipts)',ph:'1234'},{k:'owner',t:'own'}],
   supply:[[{k:'name',t:'text',l:'Supply',ph:'Cat litter'},{k:'pet',t:'text',l:'For',ph:'Benedicto'}],{k:'unit',t:'sel',l:'Measured in',o:UNITS.map(u=>({v:u,l:u}))},{k:'_h',t:'cap',l:'How much do you use?'},[{k:'useAmt',t:'num',l:'Use',ph:'3'},{k:'useEvery',t:'num',l:'Every',sfx:'days',ph:'2'}],[{k:'size',t:'num',l:'One bag / box holds',ph:'20'},{k:'onHand',t:'num',l:'Have right now',ph:'12'}],{k:'buffer',t:'num',l:'Remind me before it runs out',sfx:'days',ph:'5'},{k:'prices',t:'prices'},{k:'owner',t:'own'},{k:'_calc',t:'calc'}],
   pay:[{k:'name',t:'text',l:'What was it',ph:'Electricity'},{k:'cat',t:'sel',l:'Category',o:()=>[...BCATO(),{v:'card',l:'💳 Card payment'}]},{k:'amt',t:'money',l:'Amount paid'},[{k:'date',t:'date',l:'Paid on'},{k:'from',t:'sel',l:'Paid from',o:()=>srcOpts('— don’t change balances')}]],
   markpaid:[{k:'_info',t:'info'},{k:'amt',t:'money',l:'Amount paid'},{k:'date',t:'date',l:'Paid on'},{k:'from',t:'src',l:'Where was it taken from?'},{k:'_calc',t:'calc'}],
@@ -2443,7 +2495,7 @@ function fieldHTML(f,v){
   switch(f.t){
     case'text':return `<label>${f.l}<input type="text" id="${id}" data-k="${f.k}" value="${esc(v??'')}" placeholder="${esc(f.ph||'')}" maxlength="60" autocomplete="off"></label>`;
     case'term':{const terms=[...new Set([...SCH.filter(s=>s.term).map(s=>s.term),...mk('bill').map(b=>b.term).filter(Boolean)])];return `<label class="mterm">${f.l}<input type="text" id="${id}" data-k="${f.k}" value="${esc(v??'')}" placeholder="Spring A 2027" list="mTerms" maxlength="30" autocomplete="off"><datalist id="mTerms">${terms.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></label>`}
-    case'money':return `<label>${f.l}<span class="mon"><i>$</i><input type="text" inputmode="decimal" id="${id}" data-k="${f.k}" data-t="n" value="${v!==undefined&&v!==''&&v!=null?(+v).toFixed(2):''}" placeholder="0.00" autocomplete="off"></span></label>`;
+    case'money':return `<label>${f.l}<span class="mon"><i>$</i><input type="text" class="mny" inputmode="decimal" id="${id}" data-k="${f.k}" data-t="n" value="${v!==undefined&&v!==''&&v!=null?(+v).toFixed(2):''}" placeholder="0.00" autocomplete="off"></span></label>`;
     case'num':return `<label>${f.l}<span class="mon"><input type="text" inputmode="decimal" id="${id}" data-k="${f.k}" data-t="n" value="${esc(v??'')}" placeholder="${esc(f.ph||'')}" autocomplete="off">${f.sfx?`<em>${f.sfx}</em>`:''}</span></label>`;
     case'date':return `<label>${f.l}<input type="date" id="${id}" data-k="${f.k}" value="${esc(v||'')}"></label>`;
     case'sel':return `<label>${f.l}<select id="${id}" data-k="${f.k}">${o.map(x=>`<option value="${esc(x.v)}"${x.v===(v??'')?' selected':''}>${esc(x.l)}</option>`).join('')}</select></label>`;
@@ -2465,9 +2517,12 @@ function openM(kind,item,extra,opt){
   const it=item?clone(item):{...base,...(extra||{})};mEdit={kind,it,isNew,orig:item,info:opt.info,save:opt.save};
   $('#mTitle').textContent=opt.title||(isNew?'New ':'Edit ')+(TITLES[kind]||'');
   $('#mBody').innerHTML=SCHEMA[kind].map(r=>Array.isArray(r)?`<div class="two">${r.map(f=>fieldHTML(f,it[f.k])).join('')}</div>`:fieldHTML(r,it[r.k])).join('');
+  $('#mnCan').hidden=isNew||!!opt.save||!['bill','income'].includes(kind);$('#mnCan').textContent=kind==='income'?'Mark as ended':'Mark as cancelled';
   $('#mnDel').hidden=isNew||!!opt.save;$('#mnDel').textContent=kind==='pay'?'Delete this payment':'Delete';$('#mErr').textContent='';
+  if(!isNew)$$('#mBody input.mny').forEach(i=>{i.readOnly=true;i.classList.add('padin')});
+  if(kind==='spend'&&!isNew&&it.rc)$('#mBody').insertAdjacentHTML('afterbegin',`<button type="button" class="btn rcv" data-rcview="${it.id}">🧾 View receipt</button>`);
   mShow();mCalc();openSheet($('#mSheet'));
-  const first=opt.focus||(isNew?'name':null);if(first)setTimeout(()=>{const el=$('#mf-'+first)||$('#mf-amt');el?.focus();el?.select?.()},90);
+  const first=opt.focus||(isNew?'name':null);if(first)setTimeout(()=>{const el=$('#mf-'+first)||$('#mf-amt');if(el?.classList.contains('padin'))openPad(el);else{el?.focus();if(!isNew)el?.select?.()}},90);
 }
 function mShow(){const term=$('#mBody .mterm');if(term){const c=$('#mf-cat');term.hidden=c&&c.value!=='school'}const mo=$('#mf-months');if(mo){const h=$('#mBody input[data-k=how]:checked');mo.closest('label').hidden=!h||h.value!=='plan'}}
 function readM(){
@@ -2570,6 +2625,114 @@ $('#mbudget').addEventListener('change',e=>{
 $('#mstats').addEventListener('change',e=>{if(e.target.id==='stA')stA=e.target.value;if(e.target.id==='stB')stB=e.target.value;render()});
 $('#vsw').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 loadMoney();
+// ---------- big number pad: opens when you change an amount that's already saved ----------
+let padIn=null,padC=0,padTyped=false;
+const padShow=()=>{$('#padBig').textContent=fm(padC/100)};
+$('#padKeys').innerHTML=['1','2','3','4','5','6','7','8','9','00','0','⌫'].map(k=>`<button type="button" data-k="${k}"${k==='⌫'?' aria-label="Delete"':''}>${k}</button>`).join('');
+function openPad(inp){padIn=inp;padC=0;padTyped=false;const lab=inp.closest('label');$('#padT').textContent=lab?lab.childNodes[0].textContent.trim():'Amount';
+  $('#padWas').textContent=inp.value!==''?`Now ${fm(+num(inp.value)||0)}`:'';padShow();openSheet($('#padSheet'))}
+function padKey(k){padTyped=true;if(k==='⌫')padC=Math.floor(padC/10);else if(k==='00')padC=Math.min(padC*100,999999999);else padC=Math.min(padC*10+(+k),999999999);padShow()}
+$('#padKeys').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)padKey(b.dataset.k)});
+$('#padCancel').addEventListener('click',()=>closeSheet($('#padSheet')));
+$('#padDone').addEventListener('click',()=>{if(padIn&&padTyped){padIn.value=(padC/100).toFixed(2);padIn.dispatchEvent(new Event('input',{bubbles:true}))}closeSheet($('#padSheet'))});
+$('#padSheet').addEventListener('keydown',e=>{if(/^[0-9]$/.test(e.key)){padKey(e.key);e.preventDefault()}else if(e.key==='Backspace'){padKey('⌫');e.preventDefault()}else if(e.key==='Enter'){$('#padDone').click();e.preventDefault()}});
+$('#mBody').addEventListener('click',e=>{const i=e.target.closest('input.padin');if(i){e.preventDefault();openPad(i)}});
+
+// ---------- scan a receipt: read it on the phone, then check it and save as a purchase ----------
+// The text is read on the device (Tesseract), nothing is uploaded. The photo is kept on this device only.
+const CAMI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const rcDB=()=>new Promise((res,rej)=>{const r=indexedDB.open('kyro-receipts',1);r.onupgradeneeded=()=>r.result.createObjectStore('r');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function rcPut(id,data){try{const db=await rcDB();await new Promise((res,rej)=>{const t=db.transaction('r','readwrite');t.objectStore('r').put(data,id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch(_){}}
+async function rcGet(id){try{const db=await rcDB();return await new Promise(res=>{const q=db.transaction('r').objectStore('r').get(id);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}catch(_){return null}}
+let tessP=null;
+function loadTesseract(){return tessP||(tessP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=()=>window.Tesseract?res(window.Tesseract):rej(new Error('load'));s.onerror=()=>{tessP=null;rej(new Error('load'))};document.head.appendChild(s)}))}
+function loadImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{res(im);setTimeout(()=>URL.revokeObjectURL(u),1000)};im.onerror=()=>rej(new Error('img'));im.src=u})}
+async function prepImage(file){
+  const im=await loadImg(file),W=im.naturalWidth,H=im.naturalHeight;
+  const sc=Math.min(1,1800/Math.max(W,H)),cv=document.createElement('canvas');cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);
+  const x=cv.getContext('2d');x.drawImage(im,0,0,cv.width,cv.height);
+  const ts=Math.min(1,900/Math.max(W,H)),tc=document.createElement('canvas');tc.width=Math.round(W*ts);tc.height=Math.round(H*ts);tc.getContext('2d').drawImage(im,0,0,tc.width,tc.height);
+  const thumb=tc.toDataURL('image/jpeg',.62);
+  const d=x.getImageData(0,0,cv.width,cv.height),p=d.data;   // grey + a little more contrast helps the reader
+  for(let i=0;i<p.length;i+=4){let g=.299*p[i]+.587*p[i+1]+.114*p[i+2];g=Math.max(0,Math.min(255,(g-128)*1.35+138));p[i]=p[i+1]=p[i+2]=g}
+  x.putImageData(d,0,0);return {cv,thumb};
+}
+const RC_STORES=[[/publix/i,'Publix'],[/sedano/i,"Sedano's"],[/walmart|wal-mart|wal\*mart/i,'Walmart'],[/target/i,'Target'],[/walgreens/i,'Walgreens'],[/\bcvs\b/i,'CVS'],[/aldi/i,'Aldi'],[/winn.?dixie/i,'Winn-Dixie'],[/costco/i,'Costco'],[/\bbj'?s\b/i,"BJ's"],[/trader joe/i,"Trader Joe's"],[/whole foods/i,'Whole Foods'],[/pet supermarket/i,'Pet Supermarket'],[/pet supplies plus/i,'Pet Supplies Plus'],[/petsmart/i,'PetSmart'],[/petco/i,'Petco'],[/chevron/i,'Chevron'],[/marathon/i,'Marathon'],[/shell/i,'Shell'],[/exxon/i,'Exxon'],[/mobil/i,'Mobil'],[/racetrac/i,'RaceTrac'],[/wawa/i,'Wawa'],[/7.?eleven/i,'7-Eleven'],[/sunoco/i,'Sunoco'],[/home depot/i,'Home Depot'],[/lowe'?s/i,"Lowe's"],[/dollar general/i,'Dollar General'],[/dollar tree/i,'Dollar Tree'],[/five below/i,'Five Below'],[/marshalls/i,'Marshalls'],[/ross/i,'Ross'],[/mcdonald/i,"McDonald's"],[/pollo tropical/i,'Pollo Tropical'],[/chick-?fil-?a/i,'Chick-fil-A'],[/starbucks/i,'Starbucks'],[/dunkin/i,"Dunkin'"],[/burger king/i,'Burger King'],[/wendy/i,"Wendy's"],[/taco bell/i,'Taco Bell'],[/subway/i,'Subway'],[/ihop/i,'IHOP'],[/amazon/i,'Amazon'],[/ikea/i,'IKEA'],[/bookstore|booksto/i,'Campus Bookstore']];
+const RC_CATS=[[/publix|sedano|aldi|winn|costco|bj's|trader|whole foods|walmart|grocer|supermarket(?!.*pet)|fresco|presidente|instacart/i,['Groceries']],[/chevron|marathon|shell|exxon|mobil|racetrac|wawa|7-eleven|sunoco|citgo|valero|speedway|gas\b|fuel|unleaded/i,['Gas']],[/pet/i,['Pet supplies']],[/walgreens|cvs|pharmacy|rite aid/i,['Health & pharmacy','Household']],[/mcdonald|pollo|chick|starbucks|dunkin|burger|wendy|taco|subway|ihop|restaurant|cafe|grill|pizza|kitchen|bakery/i,['Eating out']],[/amazon|target|marshalls|ross|five below|best buy|tj ?maxx/i,['Shopping']],[/home depot|lowe|dollar|ikea/i,['Household']],[/bookstore|campus|college|university/i,['School']]];
+function parseReceipt(text){
+  const T=String(text||'').replace(/([\d.$])[Oo]/g,'$10').replace(/([\d.$])[Oo]/g,'$10').replace(/[Oo](?=[\d.]\d)/g,'0').replace(/(^|[\s$])[lI|](?=[\d.,]\d|\d)/g,'$11').replace(/(\d)[lI|](?=\d|[.,]\d)/g,'$11').replace(/(\d)\s*[,.]\s*(\d{2})(?!\d)/g,'$1.$2');
+  const lines=T.split(/\n+/).map(l=>l.trim()).filter(Boolean),money=l=>[...l.matchAll(/(?:^|[^\d.])\$?\s?(\d{1,5}(?:,\d{3})*\.\d{2})(?!\d)/g)].map(m=>+m[1].replace(/,/g,''));
+  const all=lines.flatMap(money);let total=null,sure=false;
+  const cand=[];lines.forEach((l,i)=>{if(/(grand\s*)?total|amount\s*due|balance\s*due|you\s*paid|amount\s*paid|sale\s*amount|charged|purchase\s*amount/i.test(l)&&!/sub\s*-?\s*total|tax|sav(ed|ings)|discount|items?\s*sold|tip|change/i.test(l)){const a=money(l);if(a.length)cand.push(a[a.length-1]);else{const n=money(lines[i+1]||'');if(n.length)cand.push(n[0])}}});
+  if(cand.length){total=Math.max(...cand);sure=all.filter(a=>a===total).length>=2||cand.length===1}
+  else if(all.length){total=Math.max(...all);sure=false}
+  let last4=null;for(const re of [/(?:[x*#•]\s?){2,}\s*(\d{4})\b/i,/ending(?:\s*in)?\s*[:#]?\s*(\d{4})\b/i,/(?:card|acct|account)\s*(?:no\.?|num(?:ber)?|#)?\s*[:#]?\s*[x*]*\s*(\d{4})\b/i]){const m=T.match(re);if(m){last4=m[1];break}}
+  const brand=(T.match(/discover|visa|master\s?card|amex|american express|debit|credit|\bcash\b|ebt/i)||[''])[0].toLowerCase();
+  let date=todayK();const dm=T.match(/\b(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})\b/)||null;
+  if(dm){let [_,m,d,y]=dm;y=+y<100?2000+ +y:+y;const k=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;const t=parse(k);if(!isNaN(t)&&k<=todayK()&&k>=key(addDays(new Date(),-400))&&+m<=12)date=k}
+  let store=(RC_STORES.find(([re])=>re.test(T))||[])[1]||'';
+  if(!store){const l=lines.find(l=>/[a-z]{3}/i.test(l)&&(l.match(/[a-z]/gi)||[]).length/l.length>.6&&!/receipt|welcome|store\s*#|tel|phone|www|thank/i.test(l));store=l?l.replace(/\s+/g,' ').slice(0,30):''}
+  const catNames=(RC_CATS.find(([re])=>re.test(store+' '+T))||[null,[]])[1];
+  return {total,sure,last4,brand,date,store,catNames};
+}
+function matchFrom(P){
+  const L=[...mk('acct'),...mk('card')];
+  if(P.last4){const m=L.find(a=>String(a.last4||'').trim()===P.last4);if(m)return [m.id,true]}
+  if(/cash/.test(P.brand)){const c=mk('acct').find(a=>a.type==='cash');if(c)return [c.id,false]}
+  if(P.brand){const b=P.brand.replace('american express','amex');const m=mk('card').filter(c=>c.name.toLowerCase().includes(b));if(m.length===1)return [m[0].id,false]}
+  return ['',false];
+}
+function rcBusy(msg,pct){const d=$('#rcBusy');$('#rcMsg').textContent=msg;$('#rcBar').style.width=Math.round((pct||0)*100)+'%';if(!d.open)openSheet(d)}
+async function scanReceipt(file){
+  const id=mid();let P={total:null,sure:false,last4:null,brand:'',date:todayK(),store:'',catNames:[]},thumb='',failed=false;
+  try{rcBusy('Getting the photo ready…',.05);const r=await prepImage(file);thumb=r.thumb;await rcPut(id,thumb);
+    rcBusy(tessP?'Reading the receipt…':'Getting the reader ready (first time takes a little longer)…',.1);
+    const Tz=await loadTesseract();
+    const res=await Tz.recognize(r.cv,'eng',{logger:m=>{if(m.status==='recognizing text')rcBusy('Reading the receipt…',.15+.85*(m.progress||0))}});
+    P=parseReceipt(res?.data?.text||'');
+  }catch(e){failed=true}
+  closeSheet($('#rcBusy'));
+  const [from,fromSure]=matchFrom(P);
+  const cat=P.catNames.map(n=>mk('cat').find(c=>c.name.toLowerCase()===n.toLowerCase())).find(Boolean);
+  openM('spend',null,{id,amt:P.total??'',date:P.date,note:P.store,from,cat:cat?.id||mk('cat')[0]?.id,rc:!!thumb},{title:'Check this receipt'});
+  const warn=[];
+  if(failed)warn.push('The receipt couldn’t be read. Check your connection, then fill it in here.');
+  else{if(!(P.total>0))warn.push('The total wasn’t found. Enter the amount.');else if(!P.sure)warn.push('The total wasn’t clear. Check the amount.');
+    if(!fromSure)warn.push(P.last4?`No card ending in ${P.last4} is saved. Pick what you paid with, and add those digits to it in Bank.`:'The card wasn’t on the receipt. Pick what you paid with.');}
+  const box=document.createElement('div');box.className='rcbox';box.innerHTML=`${thumb?`<img src="${thumb}" alt="Receipt photo">`:''}<div>${warn.length?warn.map(w=>`<p>${esc(w)}</p>`).join(''):'<p class="ok">Everything was read. Check it and save.</p>'}</div>`;
+  $('#mBody').prepend(box);
+  if(failed||!P.sure||!(P.total>0))$('#mf-amt')?.closest('label')?.classList.add('warn');
+  if(!fromSure)$('#mf-from')?.closest('label,div')?.classList.add('warn');
+}
+$('#rcIn').addEventListener('change',e=>{const f=e.target.files?.[0];e.target.value='';if(f)scanReceipt(f)});
+$('#mhome').addEventListener('click',e=>{if(e.target.closest('#scanBtn'))$('#rcIn').click()});
+async function showReceipt(id){const d=await rcGet(id);if(!d){toast('The photo is only on the device that scanned it.');return}$('#rcImg').src=d;openSheet($('#rcView'))}
+$('#rcView').addEventListener('click',()=>closeSheet($('#rcView')));
+$('#mBody').addEventListener('click',e=>{const b=e.target.closest('[data-rcview]');if(b){e.preventDefault();showReceipt(b.dataset.rcview)}});
+// cards and accounts know their last 4 digits, so receipts can be matched (filled in for the imported cards)
+{let ch=false;for(const [i,d] of [['imp-card-amzn','1823'],['imp-card-disc','8189']]){const c=mGet(i);if(c&&!c.last4&&!c._l4){c.last4=d;mPut(c);ch=true}}}
+
+// ---------- cancel a recurring bill / end an income, and Recently removed ----------
+$('#mnCan').addEventListener('click',()=>{const it=mEdit.orig;if(!it)return;closeSheet($('#mSheet'));const back=clone(it),how=it.kind==='income'?'ended':'cancelled';
+  mPut({...it,removed:{how,at:todayK()}});render();toast(`${it.name} ${how}. It's in Recently removed.`,'Undo',()=>{mPut(back);render()})});
+const RMK=[['bill','Bills & subscriptions','🧾'],['income','Paychecks & income','💼'],['acct','Accounts','🏦'],['card','Credit cards','💳'],['spend','Purchases','🛍️'],['cat','Spending categories','🗂️'],['goal','Goals','🎯'],['supply','Supplies','🐾']];
+const RMHOW={cancelled:'Cancelled',deleted:'Deleted',ended:'Ended'};
+const rmOpen=new Set();
+function renderRemoved(){
+  const R=MALL().filter(x=>x.removed).sort((a,b)=>(b.removed.at||'').localeCompare(a.removed.at||''));
+  let h=`<p class="mfoot" style="margin:8px 6px 4px">Cancelled bills and anything you delete stay here. Tap a group to open it, and Restore to bring something back.</p>`;
+  if(!R.length)h+=`<p class="mnone">Nothing removed yet.</p>`;
+  for(const [k,label,ic] of RMK){const L=R.filter(x=>x.kind===k);if(!L.length)continue;
+    const c=L.reduce((o,x)=>(o[x.removed.how]=(o[x.removed.how]||0)+1,o),{});
+    h+=`<details class="rmg" data-k="${k}"${rmOpen.has(k)?' open':''}><summary><span class="mi">${ic}</span><span class="mt"><b>${label}</b><small>${Object.entries(c).map(([w,n])=>`${n} ${(RMHOW[w]||w).toLowerCase()}`).join(' · ')}</small></span><span class="rmc">${L.length}</span>${CHEV}</summary><ul class="mlist">${L.map(x=>{const cat=k==='spend'?mGet(x.cat):null;
+      return `<li class="mrw"><span class="mi">${x.icon||cat?.icon||ic}</span><span class="mt"><b>${esc(x.name||x.note||'Item')}</b><small><span class="rst ${x.removed.how}">${RMHOW[x.removed.how]||'Removed'}</span> ${x.removed.at?shortDate(x.removed.at):''}${x.amt?` · ${fm(x.amt)}`:x.bal?` · ${fm(x.bal)}`:''}${k==='spend'&&x.date?` · bought ${shortDate(x.date)}`:''}</small></span><button type="button" class="obtn" data-restore="${x.id}">Restore</button></li>`}).join('')}</ul></details>`}
+  $('#mremoved').innerHTML=h;
+}
+$('#mremoved').addEventListener('toggle',e=>{const d=e.target.closest?.('.rmg');if(d)d.open?rmOpen.add(d.dataset.k):rmOpen.delete(d.dataset.k)},true);
+$('#mremoved').addEventListener('click',e=>{const b=e.target.closest('[data-restore]');if(!b)return;const it=MALL().find(x=>x.id===b.dataset.restore);if(!it)return;
+  const x={...it};const was=x.removed?.how;delete x.removed;delete x.ended;
+  if(x.kind==='spend'&&x.from&&was==='deleted')adjSrc(x.from,-(+x.amt||0));
+  mPut(x);render();toast(`Restored ${x.name||x.note||'it'}`)});
 // ================= Sync across devices (same Supabase project and login as NION; Kyro has its own table) =================
 // Every saved key gets a "last changed" time (mycal.mt). A sync pulls the account's copy, keeps the newer copy of each key,
 // saves the result here and pushes it back. Which person is showing and the current view stay on each device.
@@ -2705,7 +2868,7 @@ const pinned=()=>{const p=(Array.isArray(S.pin)?S.pin:['home','bank','bills','bu
 function applyTabs(){
   const p=pinned(),nav=$('.tabs');TABS.forEach(v=>{const b=nav.querySelector(`[data-go="${v}"]`);if(b)b.hidden=!p.includes(v)});
   p.forEach(v=>nav.appendChild(nav.querySelector(`[data-go="${v}"]`)));nav.appendChild($('#moreBtn'));
-  const vg=CALV.includes(view)?'cal':view;$('#moreBtn').setAttribute('aria-current',(TABS.includes(vg)&&!p.includes(vg))||vg==='settings'?'page':'false');
+  const vg=CALV.includes(view)?'cal':view;$('#moreBtn').setAttribute('aria-current',(TABS.includes(vg)&&!p.includes(vg))||vg==='settings'||vg==='removed'?'page':'false');
   $$('#snav [data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===vg?'page':'false'));
   const g=$('#pinGrp');if(g)g.innerHTML=TABS.map(v=>`<div class="opt"><label class="ol" for="pin-${v}" style="font-size:1rem;font-weight:400">${TABL[v]}</label><input type="checkbox" class="sw" id="pin-${v}" data-pin="${v}" role="switch"${p.includes(v)?' checked':''}${!p.includes(v)&&p.length>=4?' disabled':''}></div>`).join('');
 }
@@ -2713,16 +2876,18 @@ $('#pinGrp').addEventListener('change',e=>{const v=e.target.dataset.pin;if(!v)re
   if(e.target.checked){if(p.length>=4){e.target.checked=false;toast('Pick up to 4. Turn one off first.');return}p.push(v)}else{if(p.length<=1){e.target.checked=true;toast('Keep at least one.');return}p=p.filter(x=>x!==v)}
   S.pin=TABS.filter(x=>p.includes(x));saveSettings()});
 $('#moreBtn').addEventListener('click',()=>{const p=pinned();
-  $('#moreList').innerHTML=[...TABS.filter(v=>!p.includes(v)),'settings'].map(v=>`<li class="mrw" data-mgo="${v}"><span class="mi">${navIcon(v)}</span><span class="mt"><b>${TABL[v]||'Settings'}</b></span>${RCHEV.replace('<svg','<svg class="chev"')}</li>`).join('');renderWho();
+  $('#moreList').innerHTML=[...TABS.filter(v=>!p.includes(v)),'removed','settings'].map(v=>`<li class="mrw" data-mgo="${v}"><span class="mi">${navIcon(v)}</span><span class="mt"><b>${TABL[v]||XL[v]}</b></span>${RCHEV.replace('<svg','<svg class="chev"')}</li>`).join('');renderWho();
   openSheet($('#moreSheet'))});
 $('#moreList').addEventListener('click',e=>{const r=e.target.closest('[data-mgo]');if(!r)return;closeSheet($('#moreSheet'));go(r.dataset.mgo)});
 $('#moreDone').addEventListener('click',()=>closeSheet($('#moreSheet')));
 applyTabs();
 
 // ---------- sidebar (website) and layout mode ----------
+const XL={removed:'Recently removed',settings:'Settings'};
+const RMI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
 const SETI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
-function navIcon(v){return v==='settings'?SETI:($(`.tabs [data-go="${v}"] svg`)?.outerHTML||'')}
-$('#snav').innerHTML=[...TABS,'settings'].map(v=>`<button type="button" class="snb" data-go="${v}" title="${TABL[v]||'Settings'}">${navIcon(v)}<span>${TABL[v]||'Settings'}</span></button>`).join('');
+function navIcon(v){return v==='removed'?RMI:v==='settings'?SETI:($(`.tabs [data-go="${v}"] svg`)?.outerHTML||'')}
+$('#snav').innerHTML=[...TABS,'removed','settings'].map(v=>`<button type="button" class="snb" data-go="${v}" title="${TABL[v]||XL[v]}">${navIcon(v)}<span>${TABL[v]||XL[v]}</span></button>`).join('');
 $('#snav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 const WIDE=matchMedia('(min-width: 900px)');
 function layoutMode(){const w=WIDE.matches,r=document.documentElement;r.classList.toggle('wide',w);r.classList.toggle('sbc',w&&!!lsGet('mycal.sbc',false));
