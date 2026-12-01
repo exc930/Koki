@@ -149,11 +149,11 @@ em.late{font-style:normal;color:#ef4f3c;font-weight:700}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 svg{flex:none}
-.app{position:fixed;left:0;right:0;top:0;height:100vh;height:100dvh;height:var(--vh,100dvh);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background-color:var(--bg);background-image:var(--bgimg);background-size:var(--bgsize,auto);overflow:hidden}
+.app{position:relative;height:100vh;height:100dvh;height:var(--vh,100dvh);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background-color:var(--bg);background-image:var(--bgimg);background-size:var(--bgsize,auto);overflow:hidden}
 /* Header */
-.top{position:relative;z-index:5;background:var(--hd);background-image:var(--hdimg);background-size:var(--hdsize,auto);background-repeat:var(--hdrep,no-repeat);background-position:var(--hdpos,0 0);color:var(--hdi);padding:calc(env(safe-area-inset-top,0px) + 8px) max(6px,env(safe-area-inset-right,0px)) 0 max(6px,env(safe-area-inset-left,0px))}
+.top{position:relative;z-index:5;background:var(--hd);background-image:var(--hdimg);background-size:var(--hdsize,auto);background-repeat:var(--hdrep,no-repeat);background-position:var(--hdpos,0 0);color:var(--hdi);padding:calc(env(safe-area-inset-top,0px) + 0px) max(6px,env(safe-area-inset-right,0px)) 0 max(6px,env(safe-area-inset-left,0px))}
 .top{border-bottom:var(--hdb,0)}
-.top::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 8px);background:var(--sbar);z-index:2;pointer-events:none}
+.top::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 0px);background:var(--sbar);z-index:2;pointer-events:none}
 .row1{display:flex;align-items:center;gap:2px;height:44px;position:relative;z-index:1}
 .ib{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--hdi);display:grid;place-items:center;flex:none;transition:background .15s,transform .15s}
 .ib:active{transform:scale(.9)}
@@ -547,7 +547,7 @@ textarea{height:64px;padding:10px 12px;resize:vertical}
 /* ===== Theme personalities: decoration layers (off unless a theme turns them on) ===== */
 .fx,.hfx{display:none;pointer-events:none}
 .fx{position:absolute;inset:0;z-index:0;overflow:hidden}
-.hfx{position:absolute;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:0;overflow:hidden}
+.hfx{position:absolute;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top,0px) + 0px);z-index:0;overflow:hidden}
 .fx i{position:absolute;display:none}
 
 /* ===== NURSING SCRUBS: monitor + patient chart ===== */
@@ -857,10 +857,10 @@ textarea{height:64px;padding:10px 12px;resize:vertical}
         <h2>Your data</h2>
         <div class="grp">
           <div class="opt"><span class="ol">Back up events<small id="bkInfo">Save a file you can restore later</small></span><button class="obtn" id="bkSave">Save file</button></div>
-          <div class="opt"><span class="ol">Restore from backup<small>Adds events and calendars from a saved file</small></span><button class="obtn" id="bkLoad">Choose file</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
+          <div class="opt"><span class="ol">Restore or import<small>Adds events, calendars and money from a backup or import file</small></span><button class="obtn" id="bkLoad">Choose file</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
         </div>
         <p class="fine status"></p>
-        <p class="fine">Kyro · version 11.7</p>
+        <p class="fine">Kyro · version 11.9</p>
       </div>
     </section>
   </main>
@@ -1901,6 +1901,11 @@ $('#bkFile').addEventListener('change',async e=>{
       for(const p of PROFS){const x=d.profiles[p.id];if(!x||!Array.isArray(x.events))continue;useProf(p.id);msg.push(`${await mergeHere(x)} for ${p.name}`)}
       useProf(back);renderCals();toast(`Added ${msg.join(', ')}`);return;
     }
+    if(d?.format==='kyro-money'&&(Array.isArray(d.mine)||Array.isArray(d.shared))){
+      const back=prof,to=PROFS.some(p=>p.id===d.profile)?d.profile:prof;if(to!==prof)useProf(to);let n=0,dup=0;
+      for(const [k,list] of [['shared',d.shared],['mine',d.mine]])if(Array.isArray(list))for(const x of list){if(!x||typeof x.id!=='string'||typeof x.kind!=='string')continue;if(mGet(x.id)){dup++;continue}mPut({...x,owner:k==='shared'?'shared':prof});n++}
+      const who=profName();if(back!==prof)useProf(back);render();toast(`Added ${n} money item${n===1?'':'s'} to ${who}${dup?` · ${dup} already there`:''}`);return;
+    }
     if(d?.format!=='mycal-backup'||!Array.isArray(d.events))throw 0;
     const n=await mergeHere(d);toast(`Restored ${n} event${n===1?'':'s'}`);
   }catch(_){toast("That file isn't a calendar backup")}
@@ -2113,7 +2118,7 @@ function supInfo(s){
 const UNITS=['L','mL','kg','g','lb','oz','cans','pouches','scoops','cups','bags','pieces'];
 
 // ---------- categories ----------
-const BCAT={home:['🏠','Housing'],util:['⚡','Utilities'],phone:['📶','Phone & internet'],car:['🚗','Car'],ins:['🛡️','Insurance'],health:['🩺','Health'],sub:['📺','Subscriptions'],school:['🎓','School'],pets:['🐾','Pets'],card:['💳','Card payments'],other:['🧾','Other']};
+const BCAT={home:['🏠','Housing'],util:['⚡','Utilities'],phone:['📶','Phone & internet'],car:['🚗','Car'],ins:['🛡️','Insurance'],health:['🩺','Health'],sub:['📺','Subscriptions'],school:['🎓','School'],pets:['🐾','Pets'],card:['💳','Card payments'],gym:['🏋️','Gym'],loan:['🧾','Loans'],other:['🧾','Other']};
 const PRESETS={
   bill:[['home','🏠','Rent'],['util','⚡','Electricity'],['util','💧','Water'],['phone','📶','Internet'],['phone','📱','Phone'],['car','🚗','Car payment'],['ins','🛡️','Car insurance'],['ins','🩺','Health insurance'],['sub','📺','Streaming'],['sub','🎵','Music'],['other','🧾','Other']],
   school:[['school','🎓','Tuition'],['school','🏫','Fees'],['school','📚','Books'],['school','💻','ATI'],['school','🗂️','Complio'],['school','🧪','Lab kit'],['school','🥼','Scrubs'],['school','👟','Shoes'],['school','🩺','Stethoscope'],['school','⌚','Watch'],['school','📝','TEAS'],['school','🎓','NCLEX'],['school','🔎','Background check'],['school','🧫','Drug screen'],['school','💉','Vaccines']]
@@ -2252,7 +2257,7 @@ function mRemove(it){
 
 // ---------- BANK: balances you can update ----------
 function renderBank(){
-  const A=mk('acct'),C=mk('card'),I=mk('income'),cash=A.reduce((t,a)=>t+(+a.bal||0),0),avail=C.reduce((t,c)=>t+Math.max(0,(+c.limit||0)-(+c.bal||0)),0),owed=C.reduce((t,c)=>t+(+c.bal||0),0);
+  const A=mk('acct'),C=mk('card'),I=mk('income').filter(x=>x.freq!=='once'||(x.next||'')>=todayK()),cash=A.reduce((t,a)=>t+(+a.bal||0),0),avail=C.reduce((t,c)=>t+Math.max(0,(+c.limit||0)-(+c.bal||0)),0),owed=C.reduce((t,c)=>t+(+c.bal||0),0);
   let h=`<div class="msum"><div><small>Money</small><b>${fm0(cash)}</b></div><div><small>Credit left</small><b>${fm0(avail)}</b></div><div><small>Owed on cards</small><b class="${owed?'neg':''}">${fm0(owed)}</b></div></div>`;
   for(const t of ['debit','savings','cash','gift']){const L=A.filter(a=>a.type===t);
     h+=secH(`${ACCTI[t]} ${ACCTL[t]}`,addLnk('add','acct',{type:t}));
