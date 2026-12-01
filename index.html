@@ -792,6 +792,10 @@ textarea{height:64px;padding:10px 12px;resize:vertical}
 @media(min-width:1000px){.tabs{grid-template-columns:repeat(5,110px)}}
 #moreSheet .mlist{margin-bottom:6px}
 #moreSheet .mi svg{width:22px;height:22px}
+.syf{display:flex;flex-direction:column;gap:10px;padding:14px}
+.syf input{height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);color:var(--ink);font-size:1rem}
+.syb{display:flex;gap:8px}.syb .btn{flex:1}
+.syf .err:empty{display:none}
 </style>
 </head>
 <body>
@@ -854,13 +858,15 @@ textarea{height:64px;padding:10px 12px;resize:vertical}
           <div class="opt"><label class="ol" for="h24Sw" style="font-size:1rem;font-weight:400">24-hour time<small>Show 13:00 instead of 1 PM</small></label><input type="checkbox" class="sw" id="h24Sw" role="switch"></div>
           <div class="opt"><label class="ol" for="holSw" style="font-size:1rem;font-weight:400">Show US holidays</label><input type="checkbox" class="sw" id="holSw" role="switch"></div>
         </div>
+        <h2>Sync across devices</h2>
+        <div class="grp" id="syncGrp"></div>
         <h2>Your data</h2>
         <div class="grp">
           <div class="opt"><span class="ol">Back up events<small id="bkInfo">Save a file you can restore later</small></span><button class="obtn" id="bkSave">Save file</button></div>
           <div class="opt"><span class="ol">Restore or import<small>Adds events, calendars and money from a backup or import file</small></span><button class="obtn" id="bkLoad">Choose file</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
         </div>
         <p class="fine status"></p>
-        <p class="fine">Kyro · version 11.9</p>
+        <p class="fine">Kyro · version 12.0</p>
       </div>
     </section>
   </main>
@@ -1132,7 +1138,7 @@ const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const toMin=t=>{if(!t)return 0;const [h,m]=t.split(':').map(Number);return h*60+m};
 const fromMin=m=>pad(Math.floor(m/60))+':'+pad(m%60);
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(_){return d}};
-const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(_){return false}};
+const lsSet=(k,v)=>{try{const raw=JSON.stringify(v);if(localStorage.getItem(k)===raw)return true;localStorage.setItem(k,raw);if(window.kySyncMark)kySyncMark(k);return true}catch(_){return false}};
 // Separate calendars per person: each profile has its own events, calendars and schedules
 const PROFS=(()=>{const l=lsGet('mycal.profiles',null);return Array.isArray(l)&&l.length===2?l:[{id:'p1',name:'Estefanía'},{id:'p2',name:'Mario'}]})();
 let prof=lsGet('mycal.profile','p1');if(!PROFS.some(x=>x.id===prof))prof='p1';
@@ -2531,6 +2537,102 @@ $('#mbudget').addEventListener('change',e=>{
 $('#mstats').addEventListener('change',e=>{if(e.target.id==='stA')stA=e.target.value;if(e.target.id==='stB')stB=e.target.value;render()});
 $('#vsw').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 loadMoney();
+// ================= Sync across devices (same Supabase project and login as NION; Kyro has its own table) =================
+// Every saved key gets a "last changed" time (mycal.mt). A sync pulls the account's copy, keeps the newer copy of each key,
+// saves the result here and pushes it back. Which person is showing and the current view stay on each device.
+const SB={url:'https://dgzlfetjxfgioepxynyi.supabase.co',key:'sb_publishable_CC-CUUPuXJx6mpVar2_miQ_ZlG7eLGt'};
+const SYNC_SKIP=/^mycal\.(sync|mt|profile|view|lastBackup)$/;
+const syncKey=k=>typeof k==='string'&&k.startsWith('mycal.')&&!SYNC_SKIP.test(k);
+const rawGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}};
+const rawSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
+const sst=()=>rawGet('mycal.sync')||{};const setSst=p=>rawSet('mycal.sync',{...sst(),...p});
+const signedIn=()=>!!(sst().access&&sst().uid);
+let syApplying=false,syBusy=false,syAgain=false,syTimer=0,syPoll=0,syMsg='';
+window.kySyncMark=k=>{if(syApplying||!syncKey(k))return;const mt=rawGet('mycal.mt')||{};mt[k]=Date.now();rawSet('mycal.mt',mt);if(signedIn()){clearTimeout(syTimer);syTimer=setTimeout(syncNow,2000)}};
+async function sbFetch(path,opt={},auth=true){
+  const h={apikey:SB.key,'Content-Type':'application/json',...(opt.headers||{})};
+  if(auth){await sbFresh();h.Authorization='Bearer '+sst().access}
+  let r=await fetch(SB.url+path,{...opt,headers:h});
+  if(auth&&r.status===401&&sst().refresh){await sbRefresh();h.Authorization='Bearer '+sst().access;r=await fetch(SB.url+path,{...opt,headers:h})}
+  return r;
+}
+const sbKeep=j=>{if(!j?.access_token)return false;setSst({access:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:j.user?.id,email:j.user?.email});return true};
+async function sbFresh(){const s=sst();if(s.refresh&&(!s.exp||s.exp-Date.now()<9e4))await sbRefresh()}
+async function sbRefresh(){
+  const r=await fetch(SB.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:sst().refresh})});
+  if(r.ok){sbKeep(await r.json());return}
+  if(r.status===400||r.status===401){setSst({access:null,refresh:null,uid:null});syMsg='You were signed out. Sign in again to keep syncing.'}
+  throw new Error('refresh');
+}
+const sbErr=async r=>{let j={};try{j=await r.json()}catch(_){}return j.msg||j.error_description||j.message||j.error||('Error '+r.status)};
+async function syncSignIn(email,pw,create){
+  const r=await sbFetch(create?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password:pw})},false);
+  if(!r.ok)throw new Error(await sbErr(r));
+  const j=await r.json();if(!sbKeep(j.access_token?j:j.session||null))return 'confirm';
+  setSst({last:null,rev:null});await syncNow();startSyncPoll();return 'ok';
+}
+function syncSignOut(){setSst({access:null,refresh:null,uid:null,rev:null,last:null});clearInterval(syPoll);syPoll=0;syMsg='';renderSync()}
+function localDoc(){const mt=rawGet('mycal.mt')||{},d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(syncKey(k))d[k]=[mt[k]||0,localStorage.getItem(k)]}return d}
+function reloadFromStorage(){
+  Object.assign(S,rawGet('mycal.settings')||{});
+  const pl=rawGet('mycal.profiles');if(Array.isArray(pl)&&pl.length===2)PROFS.splice(0,2,...pl);
+  syApplying=true;try{loadMoney();loadLocal()}finally{syApplying=false}
+  try{applySkin();renderWho();renderCals()}catch(_){}
+  if(view==='settings')try{renderSettings()}catch(_){}
+}
+async function syncNow(){
+  if(!signedIn())return;if(syBusy){syAgain=true;return}syBusy=true;syMsg='Syncing…';renderSync();
+  try{
+    for(let tries=0;tries<3;tries++){
+      const g=await sbFetch('/rest/v1/kyro_sync?select=data,rev');
+      if(!g.ok){const t=await g.text();throw new Error(/kyro_sync|PGRST205|42P01/.test(t)?'table':'get '+g.status)}
+      const row=(await g.json())[0]||null,R=row?.data||{},L=localDoc(),first=!sst().last,out={};
+      for(const k of new Set([...Object.keys(L),...Object.keys(R)])){
+        const a=L[k],b=R[k];
+        if(!a){out[k]=b;continue}if(!b){out[k]=a;continue}
+        if(a[1]===b[1]){out[k]=[Math.max(a[0],b[0]),a[1]];continue}
+        out[k]=first||b[0]>=a[0]?b:a;   // the first sync on a device takes what's saved in the account
+      }
+      const mt=rawGet('mycal.mt')||{};let changed=0;
+      syApplying=true;
+      for(const [k,[t,raw]] of Object.entries(out)){mt[k]=t;if(localStorage.getItem(k)!==raw){try{localStorage.setItem(k,raw)}catch(_){}changed++}}
+      rawSet('mycal.mt',mt);syApplying=false;
+      if(changed)reloadFromStorage();
+      const same=row&&Object.keys(out).length===Object.keys(R).length&&Object.entries(out).every(([k,v])=>R[k]&&R[k][1]===v[1]&&R[k][0]===v[0]);
+      if(same){setSst({rev:row.rev,last:Date.now()});break}
+      const body={data:out,rev:(row?.rev||0)+1,updated_at:new Date().toISOString()};
+      const u=row?await sbFetch(`/rest/v1/kyro_sync?user_id=eq.${sst().uid}&rev=eq.${row.rev}`,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(body)})
+                 :await sbFetch('/rest/v1/kyro_sync',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({user_id:sst().uid,...body})});
+      if(u.ok){const res=await u.json();if(Array.isArray(res)&&res.length){setSst({rev:body.rev,last:Date.now()});break}}
+      else if(u.status!==409)throw new Error('save '+u.status);
+    }
+    syMsg='';
+  }catch(e){if(e.message!=='refresh')syMsg=e.message==='table'?'Kyro’s table isn’t set up in Supabase yet.':'Couldn’t sync right now. It will try again.'}
+  finally{syBusy=false;syApplying=false;renderSync();if(syAgain){syAgain=false;syncNow()}}
+}
+function startSyncPoll(){clearInterval(syPoll);syPoll=setInterval(()=>{if(!document.hidden)syncNow()},30000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&signedIn())syncNow()});
+function renderSync(){
+  const g=$('#syncGrp');if(!g)return;const s=sst();
+  if(!signedIn()){
+    if(g.dataset.st!=='out'){g.dataset.st='out';g.innerHTML=`<form class="syf" id="syncForm"><p class="fine" style="margin:0">Sign in with the same email and password you use in NION. Your money and calendars then stay the same on your phone and laptop.</p><input type="email" id="syE" placeholder="Email" autocomplete="username" required><input type="password" id="syP" placeholder="Password" autocomplete="current-password" required minlength="6"><div class="syb"><button class="btn pri" type="submit">Sign in</button><button class="btn" type="button" id="syNew">Create account</button></div><p class="err" id="syErr" role="alert"></p></form>`}
+    const e=$('#syErr');if(e&&syMsg&&syMsg!=='Syncing…')e.textContent=syMsg;
+  }else{
+    g.dataset.st='in';const when=s.last?new Date(s.last):null;
+    g.innerHTML=`<div class="opt"><span class="ol">Signed in<small>${esc(s.email||'')}</small></span><button class="obtn" id="syOut">Sign out</button></div><div class="opt"><span class="ol">Last synced<small>${syMsg?esc(syMsg):when?`${when.toLocaleDateString(undefined,{month:'short',day:'numeric'})} at ${when.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}`:'Not yet'}</small></span><button class="obtn" id="syNow">Sync now</button></div>`;
+  }
+}
+$('#syncGrp').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('button[type=submit]');b.disabled=true;$('#syErr').textContent='';
+  try{const r=await syncSignIn($('#syE').value.trim(),$('#syP').value,false);if(r==='confirm')$('#syErr').textContent='Check your email to confirm, then sign in.';else toast('Signed in. Kyro now syncs across your devices.')}
+  catch(x){$('#syErr').textContent=x.message||'Couldn’t sign in.'}finally{b.disabled=false}});
+$('#syncGrp').addEventListener('click',async e=>{
+  if(e.target.id==='syNew'){const f=$('#syncForm');if(!f.reportValidity())return;e.target.disabled=true;$('#syErr').textContent='';
+    try{const r=await syncSignIn($('#syE').value.trim(),$('#syP').value,true);$('#syErr').textContent=r==='confirm'?'Account made. Check your email to confirm, then sign in.':'';if(r==='ok')toast('Account made. Kyro now syncs across your devices.')}
+    catch(x){$('#syErr').textContent=x.message||'Couldn’t make the account.'}finally{e.target.disabled=false}}
+  if(e.target.id==='syOut'){syncSignOut();toast('Signed out. Kyro stays on this device.')}
+  if(e.target.id==='syNow')syncNow();
+});
+renderSync();if(signedIn()){syncNow();startSyncPoll()}
 // ---------- swipe: rows left = delete, right = pay / received / bought; home cards either way = hide ----------
 var swNoClick=0;
 {
