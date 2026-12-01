@@ -822,7 +822,7 @@ textarea{height:64px;padding:10px 12px;resize:vertical}
 .vb svg{width:20px;height:20px}.vb:hover{background:var(--sf)}
 .vtd{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:16px;background:none;color:var(--ink);font-weight:700;font-size:.85rem}
 .mwho{padding:4px 2px 2px}.mwho .dsec{margin:10px 6px 6px}
-.dhd img{width:34px;height:34px;border-radius:9px;flex:none}.dhd .dname{flex:1}
+.dhd img{width:34px;height:34px;border-radius:0;flex:none}.dhd .dname{flex:1}
 .sbtog{display:none;color:var(--mute)}
 .snav{display:flex;flex-direction:column;gap:2px;padding:0 2px}
 .snb{display:flex;align-items:center;gap:14px;width:100%;min-height:46px;padding:0 12px;border:0;border-radius:12px;background:none;color:var(--ink);font-weight:600;text-align:left;white-space:nowrap;overflow:hidden}
@@ -902,6 +902,19 @@ label.warn input,div.warn select,label.warn select{outline:2px solid #f59e0b;out
 [data-skin=rustic] .mlist::after,[data-skin=rustic] .hcard:not(.hspend)::after{content:'';position:absolute;inset:6px;border-radius:inherit;pointer-events:none;z-index:3;border:1.5px dashed color-mix(in srgb,var(--nail) 75%,transparent)}
 [data-skin=rustic] .mbsum,[data-skin=rustic] .hspend{position:relative;outline:2px dotted color-mix(in srgb,var(--ac) 45%,transparent);outline-offset:-6px}
 [data-skin=rustic] .mbsum::after,[data-skin=rustic] .hspend::after{content:'';position:absolute;inset:7px;border-radius:inherit;pointer-events:none;z-index:3;background:radial-gradient(circle,var(--nail) 0 1.7px,color-mix(in srgb,var(--nail) 60%,#000) 2.1px,transparent 2.6px) 0 0/13px 6px repeat-x,radial-gradient(circle,var(--nail) 0 1.7px,color-mix(in srgb,var(--nail) 60%,#000) 2.1px,transparent 2.6px) 0 100%/13px 6px repeat-x,radial-gradient(circle,var(--nail) 0 1.7px,color-mix(in srgb,var(--nail) 60%,#000) 2.1px,transparent 2.6px) 0 0/6px 13px repeat-y,radial-gradient(circle,var(--nail) 0 1.7px,color-mix(in srgb,var(--nail) 60%,#000) 2.1px,transparent 2.6px) 100% 0/6px 13px repeat-y}
+
+/* center camera button (raised bronze circle) */
+.tabs{overflow:visible}#scanTab{position:relative;overflow:visible}#scanTab[hidden]{display:none}
+#scanTab span{display:grid!important;position:absolute!important;left:50%;transform:translateX(-50%);width:60px!important;height:60px!important;margin:0!important;z-index:2;border-radius:50%!important;background:var(--ac)!important;color:var(--aci)!important;--camf:var(--ac);box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 0 4px var(--tab)}
+#scanTab:active span{transform:translateX(-50%) scale(.94)}
+#scanTab .vcam{display:none;width:44px;height:33px}#scanTab .scam{width:27px;height:27px}
+/* the circle sits on the bar's top edge and never covers its label */
+[data-tabs=both] #scanTab span{bottom:22px}[data-tabs=both] #scanTab .tl{margin-top:32px}
+[data-tabs=icons] #scanTab span{bottom:4px}
+[data-tabs=words] #scanTab span{bottom:-6px}[data-tabs=words] #scanTab .tl{visibility:hidden}
+[data-skin=rustic] #scanTab .vcam{display:block}[data-skin=rustic] #scanTab .scam{display:none}
+html.wide .hscan{display:none}
+.snscan{color:var(--ac)!important;font-weight:700}
 </style>
 </head>
 <body>
@@ -950,14 +963,15 @@ label.warn input,div.warn select,label.warn select{outline:2px solid #f59e0b;out
         <p class="fine" id="modeNote"></p>
         <h2>App icon</h2>
         <div class="grp">
-          <div class="opt"><span class="ol" style="flex-direction:row;align-items:center;gap:14px"><img id="iconPrev" src="icon-180.png" alt="" width="56" height="56" style="border-radius:13px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.2)"><span class="ol"><span id="iconName">Kyro logo</span><small>Your Home Screen uses this icon when you add the app. To change it later, remove the app and add it again.</small></span></span><button class="obtn" id="iconSave" style="white-space:nowrap">Save image</button></div>
+          <div class="opt"><span class="ol" style="flex-direction:row;align-items:center;gap:14px"><img id="iconPrev" src="kyro-logo.png" alt="" width="56" height="56" style="border-radius:13px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.2)"><span class="ol"><span id="iconName">Kyro logo</span><small>Your Home Screen uses this icon when you add the app. To change it later, remove the app and add it again.</small></span></span><button class="obtn" id="iconSave" style="white-space:nowrap">Save image</button></div>
         </div>
         <div class="grp" style="margin-top:10px"><div class="opt"><span class="ol">Icon style</span><span class="pill" id="icPill"><button data-v="kyro">Kyro logo</button><button data-v="theme">Match theme</button></span></div></div>
         <h2>Bottom bar</h2>
         <div class="grp">
           <div class="opt"><span class="ol">Show</span><span class="pill" id="tbPill"><button data-v="icons">Icons</button><button data-v="words">Words</button><button data-v="both">Both</button></span></div>
         </div>
-        <p class="fine">Pick up to 4 sections for the bottom bar. The rest are under More.</p>
+        <div class="grp" style="margin-top:10px"><div class="opt"><label class="ol" for="camTabSw">Camera in the middle<small>Scan receipts from the center of the bottom bar. Off puts the camera back at the top of Home.</small></label><input type="checkbox" class="sw" id="camTabSw" role="switch"></div></div>
+        <p class="fine" id="pinNote">Pick up to 3 sections for the bottom bar. The rest are under More.</p>
         <div class="grp" id="pinGrp"></div>
         <h2>Calendar</h2>
         <div class="grp">
@@ -973,7 +987,7 @@ label.warn input,div.warn select,label.warn select{outline:2px solid #f59e0b;out
           <div class="opt"><span class="ol">Restore or import<small>Adds events, calendars and money from a backup or import file</small></span><button class="obtn" id="bkLoad">Choose file</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
         </div>
         <p class="fine status"></p>
-        <p class="fine">Kyro · version 12.11</p>
+        <p class="fine">Kyro · version 12.12</p>
       </div>
     </section>
   </main>
@@ -985,12 +999,13 @@ label.warn input,div.warn select,label.warn select{outline:2px solid #f59e0b;out
     <button data-go="cal" aria-label="Calendar"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="8" cy="14" r=".7" fill="currentColor"/><circle cx="12" cy="14" r=".7" fill="currentColor"/><circle cx="16" cy="14" r=".7" fill="currentColor"/><circle cx="8" cy="17.5" r=".7" fill="currentColor"/><circle cx="12" cy="17.5" r=".7" fill="currentColor"/></svg></span><em class="tl">Calendar</em></button>
     <button data-go="budget" aria-label="Budget"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></span><em class="tl">Budget</em></button>
     <button data-go="stats" aria-label="Stats"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/></svg></span><em class="tl">Stats</em></button>
+    <button id="scanTab" aria-label="Scan a receipt"><span><svg class="vcam" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M10 9V6.5h5V9M31 9V6.5h6V9"/><rect x="20" y="5.5" width="8" height="3.5" rx=".8"/><circle cx="22.4" cy="7.2" r=".6" fill="currentColor"/><circle cx="25.6" cy="7.2" r=".6" fill="currentColor"/><path d="M7 11.5c0-1.4 1-2.5 2.5-2.5h29c1.5 0 2.5 1.1 2.5 2.5"/><rect x="5" y="11" width="38" height="19.5" rx="2.2"/><rect x="5" y="15" width="38" height="11.5" fill="currentColor" fill-opacity=".22" stroke="none"/><path d="M5 15h38M5 26.5h38" stroke-width="1.2"/><path d="M2.5 15.5h2.5v3H2.5zM43 15.5h2.5v3H43z" stroke-width="1.4"/><circle cx="12.5" cy="17.5" r="1.8"/><circle cx="24" cy="20.8" r="8.2" fill="var(--camf,var(--tab))"/><circle cx="24" cy="20.8" r="5.6"/><circle cx="24" cy="20.8" r="2.6" fill="currentColor"/><circle cx="22.9" cy="19.7" r=".7" fill="var(--camf,var(--tab))" stroke="none"/></svg><svg class="scam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></span><em class="tl">Scan</em></button>
     <button id="moreBtn" aria-label="More"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><em class="tl">More</em></button>
   </nav>
 
   <div class="scrim" id="scrim"></div>
   <aside class="drawer" id="drawer" aria-label="Menu" inert>
-    <div class="dhd"><img src="icon-180.png" alt=""><span class="dname">Kyro</span><button type="button" class="vb sbtog" id="sbTog" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+    <div class="dhd"><img src="kyro-logo.png" alt=""><span class="dname">Kyro</span><button type="button" class="vb sbtog" id="sbTog" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
     <nav class="snav" id="snav" aria-label="Sections"></nav>
     <div class="dcal">
     <p class="dsec">My calendars</p>
@@ -1594,7 +1609,7 @@ function applySkin(){
   const r=document.documentElement,m=modeNow(),t=THEMES[S.skin]||THEMES.classic;
   r.dataset.skin=S.skin;r.dataset.mode=m;loadFonts(S.skin);
   const tv=m==='dusk'?{...t.night,...t.dusk}:t[m];document.querySelector('meta[name=theme-color]').setAttribute('content',tv.meta||tv.hd);
-  const th=S.icon==='theme',ic=th?`icon-${S.skin}-180.png`:'icon-180.png';document.querySelector('link[rel=apple-touch-icon]').setAttribute('href',ic);const pv=$('#iconPrev');if(pv)pv.src=ic;const nm=$('#iconName');if(nm)nm.textContent=th?`${t.name} icon`:'Kyro logo';
+  const th=S.icon==='theme',ic=th?`icon-${S.skin}-180.png`:'icon-180.png';document.querySelector('link[rel=apple-touch-icon]').setAttribute('href',ic);const pv=$('#iconPrev');if(pv){pv.src=th?ic:'kyro-logo.png';pv.style.borderRadius=th?'13px':'0';pv.style.boxShadow=th?'':'none'}const nm=$('#iconName');if(nm)nm.textContent=th?`${t.name} icon`:'Kyro logo';
   requestAnimationFrame(ekgStart);
   const mn=$('#modeNote');if(mn)mn.textContent=S.shade==='auto'||!S.shade?`Showing the ${m} version. It switches between Day and Night with your iPhone's Light/Dark setting.`:`Always showing the ${m} version.`;
 }
@@ -2382,7 +2397,7 @@ function budCard(){
 }
 function renderHome(){
   const D=dues(),W=WIN(),hid=hiddenCards(),t=todayK(),out=[];
-  out.push(`<div class="hscan"><button type="button" class="scanb" id="scanBtn" aria-label="Scan a receipt" title="Scan a receipt">${CAMI}</button></div>`);
+  if(!camTab())out.push(`<div class="hscan"><button type="button" class="scanb" id="scanBtn" aria-label="Scan a receipt" title="Scan a receipt">${CAMI}</button></div>`);
   if(!hid.includes('spend'))out.push(spendCard());
   if(!hid.includes('due')){
     const tot=D.now.reduce((s,d)=>s+d.amt*share(d.x),0);
@@ -2984,16 +2999,20 @@ var swNoClick=0;
 }
 // ---------- bottom bar: you pick up to 4, the rest live under More ----------
 const TABS=['home','bank','bills','cal','budget','stats'],TABL={home:'Home',bank:'Bank',bills:'Bills',cal:'Calendar',budget:'Budget',stats:'Stats'};
-const pinned=()=>{const p=(Array.isArray(S.pin)?S.pin:['home','bank','bills','budget']).filter(v=>TABS.includes(v)).slice(0,4);return p.length?p:['home']};
+const camTab=()=>S.camTab!==false,pinMax=()=>camTab()?3:4;
+const pinned=()=>{const p=(Array.isArray(S.pin)?S.pin:camTab()?['home','bank','bills']:['home','bank','bills','budget']).filter(v=>TABS.includes(v)).slice(0,pinMax());return p.length?p:['home']};
 function applyTabs(){
   const p=pinned(),nav=$('.tabs');TABS.forEach(v=>{const b=nav.querySelector(`[data-go="${v}"]`);if(b)b.hidden=!p.includes(v)});
   p.forEach(v=>nav.appendChild(nav.querySelector(`[data-go="${v}"]`)));nav.appendChild($('#moreBtn'));
+  {const c=$('#scanTab');c.hidden=!camTab();const bs=p.map(v=>nav.querySelector(`[data-go="${v}"]`));nav.insertBefore(c,bs[Math.ceil(bs.length/2)]||$('#moreBtn'));const ct=$('#camTabSw');if(ct)ct.checked=camTab()}
   const vg=CALV.includes(view)?'cal':view;$('#moreBtn').setAttribute('aria-current',(TABS.includes(vg)&&!p.includes(vg))||vg==='settings'||vg==='removed'?'page':'false');
   $$('#snav [data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===vg?'page':'false'));
-  const g=$('#pinGrp');if(g)g.innerHTML=TABS.map(v=>`<div class="opt"><label class="ol" for="pin-${v}" style="font-size:1rem;font-weight:400">${TABL[v]}</label><input type="checkbox" class="sw" id="pin-${v}" data-pin="${v}" role="switch"${p.includes(v)?' checked':''}${!p.includes(v)&&p.length>=4?' disabled':''}></div>`).join('');
+  {const pn=$('#pinNote');if(pn)pn.textContent=`Pick up to ${pinMax()} sections for the bottom bar. The rest are under More.`}
+  const g=$('#pinGrp');if(g)g.innerHTML=TABS.map(v=>`<div class="opt"><label class="ol" for="pin-${v}" style="font-size:1rem;font-weight:400">${TABL[v]}</label><input type="checkbox" class="sw" id="pin-${v}" data-pin="${v}" role="switch"${p.includes(v)?' checked':''}${!p.includes(v)&&p.length>=pinMax()?' disabled':''}></div>`).join('');
 }
+$('#camTabSw').addEventListener('change',e=>{S.camTab=e.target.checked;if(Array.isArray(S.pin))S.pin=S.pin.slice(0,pinMax());saveSettings()});
 $('#pinGrp').addEventListener('change',e=>{const v=e.target.dataset.pin;if(!v)return;let p=pinned();
-  if(e.target.checked){if(p.length>=4){e.target.checked=false;toast('Pick up to 4. Turn one off first.');return}p.push(v)}else{if(p.length<=1){e.target.checked=true;toast('Keep at least one.');return}p=p.filter(x=>x!==v)}
+  if(e.target.checked){if(p.length>=pinMax()){e.target.checked=false;toast(`Pick up to ${pinMax()}. Turn one off first.`);return}p.push(v)}else{if(p.length<=1){e.target.checked=true;toast('Keep at least one.');return}p=p.filter(x=>x!==v)}
   S.pin=TABS.filter(x=>p.includes(x));saveSettings()});
 $('#moreBtn').addEventListener('click',()=>{const p=pinned();
   $('#moreList').innerHTML=[...TABS.filter(v=>!p.includes(v)),'removed','settings'].map(v=>`<li class="mrw" data-mgo="${v}"><span class="mi">${navIcon(v)}</span><span class="mt"><b>${TABL[v]||XL[v]}</b></span>${RCHEV.replace('<svg','<svg class="chev"')}</li>`).join('');renderWho();
@@ -3007,8 +3026,9 @@ const XL={removed:'Recently removed',settings:'Settings'};
 const RMI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
 const SETI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
 function navIcon(v){return v==='removed'?RMI:v==='settings'?SETI:($(`.tabs [data-go="${v}"] svg`)?.outerHTML||'')}
-$('#snav').innerHTML=[...TABS,'removed','settings'].map(v=>`<button type="button" class="snb" data-go="${v}" title="${TABL[v]||XL[v]}">${navIcon(v)}<span>${TABL[v]||XL[v]}</span></button>`).join('');
-$('#snav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+$('#snav').innerHTML=`<button type="button" class="snb snscan" id="snScan" title="Scan a receipt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Scan a receipt</span></button>`+[...TABS,'removed','settings'].map(v=>`<button type="button" class="snb" data-go="${v}" title="${TABL[v]||XL[v]}">${navIcon(v)}<span>${TABL[v]||XL[v]}</span></button>`).join('');
+$('#snav').addEventListener('click',e=>{if(e.target.closest('#snScan')){$('#rcIn').click();return}const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+$('#scanTab').addEventListener('click',()=>$('#rcIn').click());
 const WIDE=matchMedia('(hover: hover) and (pointer: fine), (min-width: 900px)');   // computers always get the website layout, at any window size
 let sbOpenNarrow=false;
 function layoutMode(){const w=WIDE.matches,r=document.documentElement,narrow=innerWidth<760;if(!narrow)sbOpenNarrow=false;r.classList.toggle('wide',w);r.classList.toggle('sbc',w&&(narrow?!sbOpenNarrow:!!lsGet('mycal.sbc',false)));
