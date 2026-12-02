@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Kyro</title>
-<meta name="theme-color" content="#2340d8">
+<title>Koki</title>
+<meta name="theme-color" content="#3a2516">
+<script>try{var _s=JSON.parse(localStorage.getItem('mycal.settings')||'{}'),_k=_s.skin||'rustic',_m=_s.shade||'dusk';if(_m==='auto')_m=matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';document.documentElement.dataset.skin=_k;document.documentElement.dataset.mode=_m;if(_k==='rustic'){var _c={day:'#5e3f25',dusk:'#3a2516',night:'#1b120b'}[_m]||'#3a2516';document.documentElement.style.background=_c;document.querySelector('meta[name=theme-color]').content=_c}}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Kyro">
+<meta name="apple-mobile-web-app-title" content="Koki">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="splash-1170x2532.jpg">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -949,6 +951,55 @@ html.wide .hscan{display:none}
 .txch button{flex:none;height:34px;padding:0 14px;border-radius:17px;border:1px solid var(--line);background:var(--sf);color:var(--ink);font:600 .86rem var(--fb);white-space:nowrap}
 .txch button[aria-pressed=true]{background:var(--ac);color:var(--aci);border-color:var(--ac)}.txch.sub button{height:30px;font-size:.8rem}
 .txday{display:flex;justify-content:space-between}
+
+[data-skin=rustic] .gem{display:inline-block;filter:grayscale(1) sepia(1) saturate(2.4) hue-rotate(-14deg) brightness(1.08) contrast(1.15)}
+.gwrap{display:inline-flex;vertical-align:-.18em;margin-right:5px}.gwrap .gi{width:1.1em;height:1.1em;color:var(--ac)}.chips .gwrap .gi{color:currentColor}.msec .gwrap .gi,.mdegh .gwrap .gi{filter:drop-shadow(0 0 3px rgba(232,176,98,.4))}
+
+/* Antique: sheets & forms */
+[data-skin=rustic] dialog{background:var(--sheet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E") 0 0/260px;border-top:0;box-shadow:0 -2px 0 #b97a35,0 -4px 14px rgba(232,176,98,.25),0 -12px 40px rgba(0,0,0,.5)}
+[data-skin=rustic] dialog::backdrop{background:rgba(15,8,3,.62)}
+[data-skin=rustic] dialog .grab{background:linear-gradient(90deg,#8f5521,#fbe1a4,#8f5521)}
+[data-skin=rustic] dialog .fh h3,[data-skin=rustic] dialog h3{color:var(--ink);text-shadow:0 1px 0 rgba(0,0,0,.6)}
+[data-skin=rustic] dialog .obtn{color:var(--ac)}
+[data-skin=rustic] input[type=text],[data-skin=rustic] input[type=date],[data-skin=rustic] input[type=time],[data-skin=rustic] input[type=search],[data-skin=rustic] input[type=number],[data-skin=rustic] select,[data-skin=rustic] textarea{background:rgba(0,0,0,.28);border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);color:var(--ink);box-shadow:inset 0 2px 4px rgba(0,0,0,.45)}
+[data-skin=rustic] input:focus,[data-skin=rustic] select:focus,[data-skin=rustic] textarea:focus{outline:none!important;border-color:#e8b062;box-shadow:inset 0 2px 4px rgba(0,0,0,.45),0 0 0 2px rgba(232,176,98,.3),0 0 10px rgba(232,176,98,.3)}
+[data-skin=rustic] input::placeholder,[data-skin=rustic] textarea::placeholder{color:color-mix(in srgb,var(--mute) 70%,transparent)}
+[data-skin=rustic] .sw{background:rgba(0,0,0,.35);box-shadow:inset 0 1px 3px rgba(0,0,0,.6),0 0 0 1px color-mix(in srgb,var(--ac) 45%,transparent)}
+[data-skin=rustic] .sw:checked{background:var(--gold);box-shadow:inset 0 1px 0 rgba(255,240,200,.5),0 0 8px rgba(232,176,98,.35)}
+[data-skin=rustic] .chips label{background:rgba(0,0,0,.22);border-color:color-mix(in srgb,var(--ac) 45%,transparent)}
+[data-skin=rustic] .chips label:has(input:checked){background:var(--gold)!important;color:#2a1a0e!important;border-color:#5a3412!important;box-shadow:inset 0 1px 0 rgba(255,240,200,.55)}
+[data-skin=rustic] .mseg{background:rgba(0,0,0,.28);box-shadow:inset 0 1px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--ac) 45%,transparent)}
+[data-skin=rustic] .mseg button[aria-pressed=true]{background:var(--gold)!important;color:#2a1a0e!important;box-shadow:inset 0 1px 0 rgba(255,240,200,.55),0 1px 3px rgba(0,0,0,.4)}
+[data-skin=rustic] .txch button{background:rgba(0,0,0,.22);border-color:color-mix(in srgb,var(--ac) 45%,transparent)}[data-skin=rustic] .txch button[aria-pressed=true]{background:var(--gold);color:#2a1a0e;border-color:#5a3412}
+[data-skin=rustic] .padkeys button{background:linear-gradient(rgba(255,220,170,.06),rgba(0,0,0,.2)),var(--sf);border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:inset 0 1px 0 rgba(255,230,190,.12),0 2px 4px rgba(0,0,0,.4);color:var(--ink)}
+[data-skin=rustic] .padkeys button:active{background:var(--gold);color:#2a1a0e}
+[data-skin=rustic] .padbig{color:#f6d79c;text-shadow:0 0 12px rgba(232,176,98,.35)}
+[data-skin=rustic] .btn:not(.pri){background:rgba(0,0,0,.22);border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);color:var(--ink)}
+[data-skin=rustic] .btn.danger,[data-skin=rustic] .btn.del{color:#ef8a7a;border-color:rgba(239,90,70,.5)}
+/* Antique: calendar bars use the gold icons */
+.bar .gwrap .gi{color:currentColor;width:1em;height:1em}.bar .gwrap{margin-right:3px;vertical-align:-.12em}
+/* Antique: website sidebar */
+[data-skin=rustic].wide .drawer{background:linear-gradient(90deg,rgba(0,0,0,.15),rgba(0,0,0,.35)),var(--tab) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E") 0 0/260px;border-right:0;box-shadow:1.5px 0 0 #b97a35,3px 0 12px rgba(232,176,98,.2)}
+[data-skin=rustic] .drawer .dhd{border-bottom:1px solid color-mix(in srgb,var(--ac) 45%,transparent);padding-bottom:12px;margin-bottom:6px}
+[data-skin=rustic] .drawer .dhd b,[data-skin=rustic] .drawer .dhd span{color:#f6d79c;text-shadow:0 0 10px rgba(232,176,98,.3)}
+[data-skin=rustic] .snb{color:var(--mute)}[data-skin=rustic] .snb svg{color:#d9a35e}
+[data-skin=rustic] .snb[aria-current=page]{background:rgba(0,0,0,.3);color:var(--ink);box-shadow:inset 0 1px 3px rgba(0,0,0,.6),0 0 0 1px color-mix(in srgb,var(--ac) 45%,transparent)}[data-skin=rustic] .snb[aria-current=page] svg{color:#fbe1a4}
+[data-skin=rustic] .snscan{color:#f6d79c!important}
+[data-skin=rustic].wide .lframe{inset:3px;border-radius:14px}
+
+.mlearn{margin:-4px 2px 0;font-size:.82rem;font-weight:600;color:var(--ac)}
+#lockScr{position:fixed;inset:0;z-index:2147483000;background:var(--bg);display:grid;place-items:center;padding:calc(env(safe-area-inset-top,0px) + 20px) 24px calc(env(safe-area-inset-bottom,0px) + 20px);color:var(--ink)}
+#lockScr[hidden]{display:none}#lockScr [hidden]{display:none!important}html.locked body>*:not(#lockScr){visibility:hidden}
+[data-skin=rustic] #lockScr{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E") 0 0/260px,radial-gradient(120% 80% at 50% 35%,transparent 45%,rgba(0,0,0,.45)),var(--bg)}
+.lkin{width:min(320px,100%);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.lklogo{width:84px;height:84px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4))}
+#lockScr h2{margin:6px 0 0;font:700 1.35rem var(--fd)}.lkm{margin:0;color:var(--mute);font-size:.92rem;min-height:1.2em}.lkm.bad{color:#ef6a5a}
+.lkdots{display:flex;gap:16px;margin:6px 0 10px}.lkdots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ac)}.lkdots i.on{background:var(--ac)}
+.lkdots.shake{animation:lkshake .35s}@keyframes lkshake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.lkkeys{width:100%}.lkkeys button{height:64px;border-radius:50%;width:64px;justify-self:center;font-size:1.6rem}.lkkeys span{display:block}
+.lkface{width:100%;min-height:50px;margin-top:8px;font-size:1rem}.lklink{background:none;border:0;color:var(--ac);font:600 .95rem var(--fb);padding:8px}
+.lkfg{display:flex;flex-direction:column;gap:10px;width:100%}.lkfg .btn{min-height:48px;font-size:1rem}.lkfg input{width:100%}
+[data-skin=rustic] .lkdots i{border-color:#e8b062}[data-skin=rustic] .lkdots i.on{background:var(--gold);box-shadow:0 0 8px rgba(232,176,98,.5)}
 </style>
 </head>
 <body>
@@ -997,9 +1048,9 @@ html.wide .hscan{display:none}
         <p class="fine" id="modeNote"></p>
         <h2>App icon</h2>
         <div class="grp">
-          <div class="opt"><span class="ol" style="flex-direction:row;align-items:center;gap:14px"><img id="iconPrev" src="kyro-logo.png" alt="" width="56" height="56" style="border-radius:13px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.2)"><span class="ol"><span id="iconName">Kyro logo</span><small>Your Home Screen uses this icon when you add the app. To change it later, remove the app and add it again.</small></span></span><button class="obtn" id="iconSave" style="white-space:nowrap">Save image</button></div>
+          <div class="opt"><span class="ol" style="flex-direction:row;align-items:center;gap:14px"><img id="iconPrev" src="kyro-logo.png" alt="" width="56" height="56" style="border-radius:13px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.2)"><span class="ol"><span id="iconName">Koki logo</span><small>Your Home Screen uses this icon when you add the app. To change it later, remove the app and add it again.</small></span></span><button class="obtn" id="iconSave" style="white-space:nowrap">Save image</button></div>
         </div>
-        <div class="grp" style="margin-top:10px"><div class="opt"><span class="ol">Icon style</span><span class="pill" id="icPill"><button data-v="kyro">Kyro logo</button><button data-v="theme">Match theme</button></span></div></div>
+        <div class="grp" style="margin-top:10px"><div class="opt"><span class="ol">Icon style</span><span class="pill" id="icPill"><button data-v="kyro">Koki logo</button><button data-v="theme">Match theme</button></span></div></div>
         <h2>Bottom bar</h2>
         <div class="grp">
           <div class="opt"><span class="ol">Show</span><span class="pill" id="tbPill"><button data-v="icons">Icons</button><button data-v="words">Words</button><button data-v="both">Both</button></span></div>
@@ -1013,6 +1064,8 @@ html.wide .hscan{display:none}
           <div class="opt"><label class="ol" for="h24Sw" style="font-size:1rem;font-weight:400">24-hour time<small>Show 13:00 instead of 1 PM</small></label><input type="checkbox" class="sw" id="h24Sw" role="switch"></div>
           <div class="opt"><label class="ol" for="holSw" style="font-size:1rem;font-weight:400">Show US holidays</label><input type="checkbox" class="sw" id="holSw" role="switch"></div>
         </div>
+        <h2>App lock</h2>
+        <div class="grp" id="lockGrp"></div>
         <h2>Sync across devices</h2>
         <div class="grp" id="syncGrp"></div>
         <h2>Your data</h2>
@@ -1021,7 +1074,7 @@ html.wide .hscan{display:none}
           <div class="opt"><span class="ol">Restore or import<small>Adds events, calendars and money from a backup or import file</small></span><button class="obtn" id="bkLoad">Choose file</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
         </div>
         <p class="fine status"></p>
-        <p class="fine">Kyro · version 12.13</p>
+        <p class="fine">Koki · version 12.14</p>
       </div>
     </section>
   </main>
@@ -1039,7 +1092,7 @@ html.wide .hscan{display:none}
 
   <div class="scrim" id="scrim"></div>
   <aside class="drawer" id="drawer" aria-label="Menu" inert>
-    <div class="dhd"><img src="kyro-logo.png" alt=""><span class="dname">Kyro</span><button type="button" class="vb sbtog" id="sbTog" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+    <div class="dhd"><img src="kyro-logo.png" alt=""><span class="dname">Koki</span><button type="button" class="vb sbtog" id="sbTog" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
     <nav class="snav" id="snav" aria-label="Sections"></nav>
     <div class="dcal">
     <p class="dsec">My calendars</p>
@@ -1147,7 +1200,17 @@ html.wide .hscan{display:none}
 <dialog id="padSheet" aria-labelledby="padT"><div class="sh padsh"><div class="grab"></div><p class="padt" id="padT">Amount</p><div class="padbig" id="padBig">$0.00</div><p class="padwas" id="padWas"></p><div class="padkeys" id="padKeys"></div><div class="padact"><button type="button" class="btn" id="padCancel">Cancel</button><button type="button" class="btn pri" id="padDone">Done</button></div></div></dialog>
 <dialog id="rcBusy" aria-label="Reading the receipt"><div class="sh rcb"><p id="rcMsg">Reading the receipt…</p><div class="rcp"><i id="rcBar"></i></div></div></dialog>
 <dialog id="rcView" aria-label="Receipt photo"><img id="rcImg" alt="Receipt photo"></dialog>
-<input type="file" accept="image/*" id="rcIn" hidden><input type="file" accept="image/*" capture="environment" id="rcCam" hidden>
+<div id="lockScr" hidden role="dialog" aria-modal="true" aria-label="Koki is locked"><div class="lkin">
+<img src="kyro-logo.png" alt="" class="lklogo"><h2 id="lkT">Koki is locked</h2><p id="lkM" class="lkm">Enter your PIN</p>
+<div class="lkdots" id="lkDots"><i></i><i></i><i></i><i></i></div>
+<div class="padkeys lkkeys" id="lkKeys"></div>
+<button type="button" class="btn pri lkface" id="lkFace" hidden></button>
+<div id="lkChoice" hidden class="lkfg"><button type="button" class="btn pri" id="lkAddPin">Add a backup PIN</button><button type="button" class="btn" id="lkSkip">Skip, Face ID only</button></div>
+<div id="lkForgotBox" hidden class="lkfg"><p class="lkm">Sign in with your Koki login to reset the lock.</p><input type="email" id="lkEm" placeholder="Email" autocomplete="username"><input type="password" id="lkPw" placeholder="Password" autocomplete="current-password"><button type="button" class="btn pri" id="lkSign">Sign in &amp; turn off lock</button></div>
+<button type="button" class="lklink" id="lkForgot">Forgot PIN?</button><button type="button" class="lklink" id="lkCancel" hidden>Cancel</button>
+</div></div>
+<input type="file" accept="image/*" id="rcIn" hidden>
+<dialog id="askSheet" aria-labelledby="askT"><div class="sh"><div class="grab"></div><h3 id="askT" style="margin:4px 0 0;text-align:center"></h3><p class="fine" id="askM" style="text-align:center;margin:0"></p><div class="padact"><button type="button" class="btn" id="askNo">Not now</button><button type="button" class="btn pri" id="askYes">Yes</button></div></div></dialog><input type="file" accept="image/*" capture="environment" id="rcCam" hidden>
 <dialog id="addSheet" aria-label="Add a purchase"><div class="sh"><div class="grab"></div><div class="fh"><span style="width:60px"></span><h3>Add a purchase</h3><button type="button" class="obtn" id="addDone">Cancel</button></div><ul class="mlist" id="addList"><li class="mrw" data-add="cam"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span class="mt"><b>Take a photo</b><small>Snap the receipt now</small></span></li><li class="mrw" data-add="pick"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span><span class="mt"><b>Choose a photo</b><small>Pick a receipt from your photos</small></span></li><li class="mrw" data-add="type"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><span class="mt"><b>Type it in</b><small>Enter the amount and store yourself</small></span></li></ul></div></dialog>
 <dialog id="mSheet" aria-labelledby="mTitle">
   <form class="sh" id="mForm" novalidate>
@@ -1214,9 +1277,9 @@ const THEMES={
   dusk:{bg:'#22362b',sf:'#2a4235',sf2:'#324d3e',ink:'#eef3ea',mute:'#b5c7b9',line:'#355040',hd:'#1d3328',hdi:'#eef3ea',hdl:'rgba(238,243,234,.3)',ac:'#b5e0b8',aci:'#1a2b21',td:'#f2d388',tdi:'#1a2b21',tab:'#1d3026',sheet:'#2a4235',meta:'#1d3328',hsel:'#f2d388',hseli:'#1a2b21',tint:'#22362b',tamt:'10%',hdimg:'radial-gradient(circle at 60% 72%,rgba(242,211,136,.95) 0 8px,rgba(242,211,136,.15) 9px 20px,transparent 21px),PINESN',bgimg:'linear-gradient(180deg,rgba(242,211,136,.06),transparent 300px)'},
   night:{bg:'#0d1a14',sf:'#13241c',sf2:'#1a3025',ink:'#e7efe9',mute:'#9fb3a7',line:'#1e3329',hd:'#0a1510',hdi:'#e9efe1',hdl:'rgba(233,239,225,.25)',ac:'#9ad1a0',aci:'#0d1a14',td:'#f4e7b0',tdi:'#0d1a14',tab:'#0a1510',sheet:'#13241c',meta:'#0a1510',hsel:'#f4e7b0',hseli:'#0d1a14',glow:'0 0 12px rgba(244,231,176,.25)',tint:'#0d1a14',tamt:'18%',hdimg:'radial-gradient(circle at 60% 34%,rgba(244,231,176,.95) 0 8px,rgba(244,231,176,.14) 9px 20px,transparent 21px),PINESN',hdsize:'auto,260px 38px',hdrep:'no-repeat,repeat-x',hdpos:'0 0,0 100%',bgimg:'radial-gradient(1px 1px at 20% 10%,rgba(255,255,255,.5) 60%,transparent 61%),radial-gradient(1px 1px at 80% 6%,rgba(255,255,255,.4) 60%,transparent 61%),linear-gradient(180deg,rgba(154,209,160,.05),transparent 300px)'}},
  rustic:{name:'Rustic Antique',fd:'"Cormorant Garamond",Georgia,serif',fb:'Lora,Georgia,serif',gf:'Cormorant+Garamond:wght@600;700&family=Lora:wght@400;600;700',r:6,
-  day:{bg:'#5e3f25',sf:'#6d4a2c',sf2:'#7a5534',ink:'#fff2da',mute:'#f0d5ab',line:'#86603c',hd:'#5e3f25',hdi:'#fff0d4',hdl:'rgba(244,234,213,.35)',ac:'#ffcf7d',aci:'#3a2412',td:'#ffcf7d',tdi:'#3a2412',tab:'#3f2a17',sheet:'#5a3c23',meta:'#5e3f25',tint:'#7a5a38',tamt:'35%',bgimg:'none',bgsize:'auto',hdimg:'none',hsel:'#ffcf7d',hseli:'#3a2412'},
-  dusk:{bg:'#3a2516',sf:'#48301c',sf2:'#563a22',ink:'#f6e6c8',mute:'#d9c09a',line:'#6a4628',hd:'#3a2516',hdi:'#f3e3c4',hdl:'rgba(220,180,106,.35)',ac:'#e8b062',aci:'#2a1a0e',td:'#e8b062',tdi:'#2a1a0e',tab:'#26170d',sheet:'#40291a',meta:'#3a2516',hsel:'#e8b062',hseli:'#2a1a0e',tint:'#6b4a2a',tamt:'18%',bgimg:'none',bgsize:'auto',hdimg:'none'},
-  night:{bg:'#1b120b',sf:'#261a11',sf2:'#312216',ink:'#f1e2c6',mute:'#c9ae88',line:'#45311f',hd:'#1b120b',hdi:'#efdfc0',hdl:'rgba(201,164,92,.35)',ac:'#dba455',aci:'#1b120b',td:'#dba455',tdi:'#1b120b',tab:'#120c07',sheet:'#22170f',meta:'#1b120b',hsel:'#dba455',hseli:'#1b120b',tint:'#6b4a2a',tamt:'25%',bgimg:'none',bgsize:'auto',hdimg:'none'}}
+  day:{evt:'#20130a',ev:{blue:'#e3b77e',coral:'#e8a39c',green:'#d4c79a',violet:'#c9a493',amber:'#f3cf7f',teal:'#da9566',pink:'#e7b2a2',orange:'#f2c46c',indigo:'#b8987f',graphite:'#ab9c8f'},bg:'#5e3f25',sf:'#6d4a2c',sf2:'#7a5534',ink:'#fff2da',mute:'#f0d5ab',line:'#86603c',hd:'#5e3f25',hdi:'#fff0d4',hdl:'rgba(244,234,213,.35)',ac:'#ffcf7d',aci:'#3a2412',td:'#ffcf7d',tdi:'#3a2412',tab:'#3f2a17',sheet:'#5a3c23',meta:'#5e3f25',tint:'#7a5a38',tamt:'35%',bgimg:'none',bgsize:'auto',hdimg:'none',hsel:'#ffcf7d',hseli:'#3a2412'},
+  dusk:{evt:'#20130a',ev:{blue:'#e3b77e',coral:'#e8a39c',green:'#d4c79a',violet:'#c9a493',amber:'#f3cf7f',teal:'#da9566',pink:'#e7b2a2',orange:'#f2c46c',indigo:'#b8987f',graphite:'#ab9c8f'},bg:'#3a2516',sf:'#48301c',sf2:'#563a22',ink:'#f6e6c8',mute:'#d9c09a',line:'#6a4628',hd:'#3a2516',hdi:'#f3e3c4',hdl:'rgba(220,180,106,.35)',ac:'#e8b062',aci:'#2a1a0e',td:'#e8b062',tdi:'#2a1a0e',tab:'#26170d',sheet:'#40291a',meta:'#3a2516',hsel:'#e8b062',hseli:'#2a1a0e',tint:'#6b4a2a',tamt:'18%',bgimg:'none',bgsize:'auto',hdimg:'none'},
+  night:{evt:'#20130a',ev:{blue:'#e3b77e',coral:'#e8a39c',green:'#d4c79a',violet:'#c9a493',amber:'#f3cf7f',teal:'#da9566',pink:'#e7b2a2',orange:'#f2c46c',indigo:'#b8987f',graphite:'#ab9c8f'},bg:'#1b120b',sf:'#261a11',sf2:'#312216',ink:'#f1e2c6',mute:'#c9ae88',line:'#45311f',hd:'#1b120b',hdi:'#efdfc0',hdl:'rgba(201,164,92,.35)',ac:'#dba455',aci:'#1b120b',td:'#dba455',tdi:'#1b120b',tab:'#120c07',sheet:'#22170f',meta:'#1b120b',hsel:'#dba455',hseli:'#1b120b',tint:'#6b4a2a',tamt:'25%',bgimg:'none',bgsize:'auto',hdimg:'none'}}
 };
 const TDEF={bg:'#fff',sf:'#f4f6fd',sf2:'#e9edfb',ink:'#14161c',mute:'#5b6170',line:'#e2e5ee',hd:'#2340d8',hdi:'#fff',hdl:'rgba(255,255,255,.35)',hdb:'0',ac:'#2340d8',aci:'#fff',td:'#ff5a4e',tdi:'#fff',tab:'#fff',sheet:'#fff',fab:'',fabi:'',glow:'none',bgimg:'none',bgsize:'auto',hdimg:'none',hdsize:'auto',hdrep:'no-repeat',hdpos:'0 0',evt:'#ffffff',tint:'#000000',tamt:'0%'};
 const DECOR={STARS:`radial-gradient(1.2px 1.2px at 12% 18%,#fff 60%,transparent 61%),radial-gradient(1px 1px at 72% 12%,#cfe0ff 60%,transparent 61%),radial-gradient(1.4px 1.4px at 38% 64%,#fff 60%,transparent 61%),radial-gradient(1px 1px at 88% 46%,#fff 60%,transparent 61%),radial-gradient(1px 1px at 22% 86%,#bcd 60%,transparent 61%),radial-gradient(1.2px 1.2px at 58% 32%,#fff 60%,transparent 61%),radial-gradient(1px 1px at 94% 82%,#dde 60%,transparent 61%),radial-gradient(60% 40% at 80% 0%,rgba(110,80,220,.28),transparent),radial-gradient(50% 40% at 0% 100%,rgba(40,140,220,.18),transparent)`,ECG:`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='34'%3E%3Cpath d='M0 24h120l8-12 8 20 10-30 9 26 6-4h159' fill='none' stroke='%23ffffff' stroke-opacity='.28' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E")`,ECGN:`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='34'%3E%3Cpath d='M0 24h120l8-12 8 20 10-30 9 26 6-4h159' fill='none' stroke='%232dd4bf' stroke-opacity='.55' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E")`,PINESD:`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='38'%3E%3Cpath d='M0 38 14 12 20 20 30 2 40 20 46 12 60 38ZM74 38 86 18 92 26 102 6 112 26 118 18 132 38ZM150 38 160 22 166 28 176 10 186 28 192 22 204 38ZM214 38 224 16 230 24 240 4 250 24 256 16 268 38Z' fill='%231f3d2c' fill-opacity='.35'/%3E%3C/svg%3E")`,PINESN:`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='38'%3E%3Cpath d='M0 38 14 12 20 20 30 2 40 20 46 12 60 38ZM74 38 86 18 92 26 102 6 112 26 118 18 132 38ZM150 38 160 22 166 28 176 10 186 28 192 22 204 38ZM214 38 224 16 230 24 240 4 250 24 256 16 268 38Z' fill='%23000000' fill-opacity='.5'/%3E%3C/svg%3E")`};
@@ -1609,7 +1672,7 @@ function openSchedDetail(x,k){
 function icsSched(x){
   const D=k=>k.replace(/-/g,''),BY=['SU','MO','TU','WE','TH','FR','SA'],q=v=>String(v).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
   let d=parse(x.from);for(let i=0;i<7&&!x.days.includes(d.getDay());i++)d=addDays(d,1);const f=key(d);
-  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kyro//EN','METHOD:PUBLISH','BEGIN:VEVENT',`UID:${x.id}@my-calendar-schedule`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'')}`,`SUMMARY:${q(schTitle(x))}`,
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Koki//EN','METHOD:PUBLISH','BEGIN:VEVENT',`UID:${x.id}@my-calendar-schedule`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'')}`,`SUMMARY:${q(schTitle(x))}`,
     `DTSTART:${D(f)}T${x.start.replace(':','')}00`,`DTEND:${D(f)}T${x.end.replace(':','')}00`,`RRULE:FREQ=WEEKLY;BYDAY=${x.days.map(n=>BY[n]).join(',')};UNTIL=${D(x.to)}T235959`];
   if(x.loc)L.push('LOCATION:'+q(x.loc));if(x.name&&x.kind==='school')L.push('DESCRIPTION:'+q([x.name,x.section?'Section '+x.section:''].filter(Boolean).join(', ')));
   L.push('END:VEVENT','END:VCALENDAR');return L.join('\r\n')+'\r\n';
@@ -1644,7 +1707,7 @@ function applySkin(){
   const r=document.documentElement,m=modeNow(),t=THEMES[S.skin]||THEMES.classic;
   r.dataset.skin=S.skin;r.dataset.mode=m;loadFonts(S.skin);
   const tv=m==='dusk'?{...t.night,...t.dusk}:t[m];if(window.GI){if(S.skin==='rustic')requestAnimationFrame(GI.run);else GI.undo()}document.querySelector('meta[name=theme-color]').setAttribute('content',tv.meta||tv.hd);
-  const th=S.icon==='theme',ic=th?`icon-${S.skin}-180.png`:'icon-180.png';document.querySelector('link[rel=apple-touch-icon]').setAttribute('href',ic);const pv=$('#iconPrev');if(pv){pv.src=th?ic:'kyro-logo.png';pv.style.borderRadius=th?'13px':'0';pv.style.boxShadow=th?'':'none'}const nm=$('#iconName');if(nm)nm.textContent=th?`${t.name} icon`:'Kyro logo';
+  const th=S.icon==='theme',ic=th?`icon-${S.skin}-180.png`:'icon-180.png';document.querySelector('link[rel=apple-touch-icon]').setAttribute('href',ic);const pv=$('#iconPrev');if(pv){pv.src=th?ic:'kyro-logo.png';pv.style.borderRadius=th?'13px':'0';pv.style.boxShadow=th?'':'none'}const nm=$('#iconName');if(nm)nm.textContent=th?`${t.name} icon`:'Koki logo';
   requestAnimationFrame(ekgStart);
   const mn=$('#modeNote');if(mn)mn.textContent=S.shade==='auto'||!S.shade?`Showing the ${m} version. It switches between Day and Night with your iPhone's Light/Dark setting.`:`Always showing the ${m} version.`;
 }
@@ -1880,7 +1943,7 @@ async function toggleDone(id){const e=events.get(id);if(!e)return;const {id:_,..
 function icsFor(e){
   const D=k=>k.replace(/-/g,''),stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
   const q=x=>String(x).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
-  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kyro//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',`UID:${e.id}@my-calendar`,`DTSTAMP:${stamp}`,`SUMMARY:${q(e.title)}`];
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Koki//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',`UID:${e.id}@my-calendar`,`DTSTAMP:${stamp}`,`SUMMARY:${q(e.title)}`];
   const ed=e.endDate||e.date;
   if(e.allDay||!e.start)L.push(`DTSTART;VALUE=DATE:${D(e.date)}`,`DTEND;VALUE=DATE:${D(key(addDays(parse(ed),1)))}`);
   else L.push(`DTSTART:${D(e.date)}T${e.start.replace(':','')}00`,`DTEND:${D(ed)}T${(e.end||fromMin(Math.min(toMin(e.start)+30,1439))).replace(':','')}00`);
@@ -2045,11 +2108,11 @@ async function connect(){
 $('#bkSave').addEventListener('click',()=>{
   try{
     const blob=new Blob([JSON.stringify({format:'mycal-backup',version:2,saved:new Date().toISOString(),calendars:[...cals.values()],schedules:SCH,events:[...events.values()],money:{shared:MS,mine:MP}},null,1)],{type:'application/json'});
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`kyro-${(profName()||'calendar').replace(/[^\p{L}\p{N}]+/gu,'-')}-backup-${key(new Date())}.json`;document.body.appendChild(a);a.click();a.remove();
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`koki-${(profName()||'calendar').replace(/[^\p{L}\p{N}]+/gu,'-')}-backup-${key(new Date())}.json`;document.body.appendChild(a);a.click();a.remove();
     lsSet('mycal.lastBackup',Date.now());renderSettings();toast('Backup file saved');
   }catch(_){toast("Couldn't save a file here")}
 });
-$('#iconSave').addEventListener('click',()=>{try{const th=S.icon==='theme',a=document.createElement('a');a.href=th?`icon-${S.skin}-512.png`:'kyro-1024.png';a.download=th?`Kyro icon - ${THEMES[S.skin].name}.png`:'Kyro logo.png';document.body.appendChild(a);a.click();a.remove();toast('Icon image saved')}catch(_){toast("Couldn't save the image here")}});
+$('#iconSave').addEventListener('click',()=>{try{const th=S.icon==='theme',a=document.createElement('a');a.href=th?`icon-${S.skin}-512.png`:'kyro-1024.png';a.download=th?`Koki icon - ${THEMES[S.skin].name}.png`:'Koki logo.png';document.body.appendChild(a);a.click();a.remove();toast('Icon image saved')}catch(_){toast("Couldn't save the image here")}});
 $('#icPill').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.icon=b.dataset.v;saveSettings()}});
 async function mergeHere(d){
   if(Array.isArray(d.schedules)){for(const x of d.schedules.map(cleanSch))if(x&&!SCH.some(y=>y.id===x.id))SCH.push(x);await saveSch()}
@@ -2223,6 +2286,11 @@ function loadMoney(){
   for(const x of [...MS,...MP])if(x.kind==='bill'&&!x.cat)x.cat=x.sub?'sub':guess(x.name||'');
   saveMoney();
 }
+// learn store -> category + card/account from your own fixes
+const storeKey=v=>String(v||'').toLowerCase().replace(/\(.*?\)/g,' ').replace(/#\s*\d+/g,' ').replace(/\b\d[\d\-\/.]*\b/g,' ').replace(/[^a-z&' ]+/g,' ').replace(/\b(store|stores|inc|llc|co|the|pending|purchase|pos|debit|card)\b/g,' ').replace(/\s+/g,' ').trim().split(' ').slice(0,3).join(' ');
+const RULES=()=>lsGet('mycal.rules',{});
+const ruleFor=note=>{const k=storeKey(note);return k&&k.length>1?RULES()[k]||null:null};
+function learnRule(it){const k=storeKey(it.note);if(!k||k.length<2||!it.cat)return;const R=RULES();R[k]={cat:it.cat,from:it.from||'',at:Date.now()};lsSet('mycal.rules',R)}
 function saveMoney(){lsSet('mycal.money.shared',MS);lsSet(pk('money'),MP)}
 const MALL=()=>[...MS,...MP];
 const mGet=id=>MALL().find(x=>x.id===id);
@@ -2640,7 +2708,7 @@ const SCHEMA={
   bill:[{k:'cat',t:'sel',l:'Category',o:()=>mEdit.it.cat?BCATO():[{v:'',l:'Pick a category'},...BCATO()]},{k:'name',t:'text',l:'Name',ph:'Type the bill name, e.g. FPL electric'},[{k:'amt',t:'money',l:'Amount'},{k:'vary',t:'tog',l:'Amount changes'}],{k:'term',t:'term'},{k:'due',t:'date',l:'Due date'},{k:'freq',t:'rep'},{k:'from',t:'sel',l:'Usually paid from',o:()=>srcOpts('— ask me each time')},{k:'owner',t:'own'}],
   card:[{k:'name',t:'text',l:'Card name',ph:'Discover'},{k:'last4',t:'text',l:'Last 4 digits (for receipts)',ph:'1823'},[{k:'bal',t:'money',l:'Balance owed'},{k:'limit',t:'money',l:'Credit limit'}],[{k:'apr',t:'num',l:'Interest (APR)',sfx:'%'},{k:'day',t:'num',l:'Due day of month',ph:'15'}],{k:'stmt',t:'money',l:'Statement balance'},{k:'how',t:'chips',l:'How I pay it',o:[{v:'min',l:'Minimum'},{v:'full',l:'In full'},{v:'plan',l:'Pay-off plan'}]},{k:'months',t:'num',l:'Pay-off plan length',sfx:'months',ph:'12'},{k:'_h',t:'cap',l:'Minimum payment rule (on your statement)'},[{k:'minPct',t:'num',l:'% of balance',sfx:'%',ph:'1'},{k:'minFloor',t:'money',l:'But at least'}],{k:'minInt',t:'tog',l:'Plus that month’s interest'},{k:'owner',t:'own'},{k:'_calc',t:'calc'}],
   income:[{k:'icon',t:'chips',o:[{v:'💼',l:'💼 Paycheck'},{v:'🎁',l:'🎁 Gift'},{v:'🧰',l:'🧰 Side job'},{v:'💵',l:'💵 Other'}]},{k:'name',t:'text',l:'Name',ph:'Paycheck'},{k:'amt',t:'money',l:'Amount (after taxes)'},[{k:'next',t:'date',l:'Next date'},{k:'freq',t:'sel',l:'Repeats',o:[{v:'biweekly',l:'Every 2 weeks'},{v:'weekly',l:'Weekly'},{v:'semimonthly',l:'Twice a month'},{v:'monthly',l:'Monthly'},{v:'once',l:'One time'}]}],{k:'to',t:'sel',l:'Usually goes into',o:acctOnly},{k:'owner',t:'own'}],
-  spend:[{k:'cat',t:'chips',o:()=>mk('cat').map(c=>({v:c.id,l:`${c.icon||''} ${c.name}`}))},{k:'amt',t:'money',l:'Amount'},[{k:'date',t:'date',l:'Date'},{k:'from',t:'sel',l:'Paid with',o:()=>srcOpts('— don’t change balances')}],{k:'note',t:'text',l:'Where / what',ph:'Publix'}],
+  spend:[{k:'cat',t:'chips',o:()=>mk('cat').map(c=>({v:c.id,l:`${c.icon||''} ${c.name}`}))},{k:'amt',t:'money',l:'Amount'},[{k:'date',t:'date',l:'Date'},{k:'from',t:'sel',l:'Paid with',o:()=>srcOpts('— don’t change balances')}],{k:'note',t:'text',l:'Where / what',ph:'Publix'},{k:'_learn',t:'learn'}],
   cat:[[{k:'icon',t:'text',l:'Emoji',ph:'🛒'},{k:'name',t:'text',l:'Name',ph:'Groceries'}],{k:'limit',t:'money',l:'Monthly limit'},{k:'owner',t:'own'}],
   goal:[[{k:'icon',t:'text',l:'Emoji',ph:'🎯'},{k:'name',t:'text',l:'Goal',ph:'Emergency fund'}],[{k:'target',t:'money',l:'Target'},{k:'saved',t:'money',l:'Saved so far'}],{k:'by',t:'date',l:'Reach it by'},{k:'owner',t:'own'},{k:'_calc',t:'calc'}],
   acct:[{k:'type',t:'chips',o:[{v:'debit',l:'🏦 Debit'},{v:'savings',l:'🐷 Savings'},{v:'cash',l:'💵 Cash'},{v:'gift',l:'🎁 Gift money'}]},{k:'name',t:'text',l:'Name',ph:'Chase checking'},{k:'bal',t:'money',l:'Balance now'},{k:'last4',t:'text',l:'Debit card last 4 digits (for receipts)',ph:'1234'},{k:'owner',t:'own'}],
@@ -2658,6 +2726,7 @@ function fieldHTML(f,v){
   const o=typeof f.o==='function'?f.o():f.o,id='mf-'+f.k;
   switch(f.t){
     case'text':return `<label>${f.l}<input type="text" id="${id}" data-k="${f.k}" value="${esc(v??'')}" placeholder="${esc(f.ph||'')}" maxlength="60" autocomplete="off"></label>`;
+    case'learn':return `<p class="mlearn" id="mLearn" hidden>✓ Category and card filled in from last time</p>`;
     case'term':{const m=/^(Spring|Summer|Fall)\s*([ABC])?\s*(\d{4})?/i.exec(v||''),sea=m?m[1][0].toUpperCase()+m[1].slice(1).toLowerCase():'',ses=(m&&m[2]||'A').toUpperCase(),yr=m&&m[3]||String(new Date().getFullYear()),it=mEdit.it;
       const degs=[...new Set(['ADN','BSN','MSN','Forensic Psychology MS','Criminal Justice BS',...mk('bill').map(b=>b.deg).filter(Boolean)])];
       return `<div class="mterm"><span class="cap">Semester</span><div class="mtri"><label>Term<select id="mf-_sea" data-k="_sea">${[['','No semester'],['Spring','Spring'],['Summer','Summer'],['Fall','Fall']].map(([a,b])=>`<option value="${a}"${a===sea?' selected':''}>${b}</option>`).join('')}</select></label><label class="mts">Session<select id="mf-_ses" data-k="_ses">${'ABC'.split('').map(a=>`<option${a===ses?' selected':''}>${a}</option>`).join('')}</select></label><label class="mts">Year<input type="text" inputmode="numeric" maxlength="4" id="mf-_yr" data-k="_yr" value="${esc(yr)}" placeholder="${new Date().getFullYear()}" autocomplete="off"></label></div></div>
@@ -2778,10 +2847,21 @@ async function saveM(e){
     if(k==='spend'){const c=mGet(it.cat);if(c)it.owner=c.owner}if(k==='pay'){it.ts=it.ts||Date.now();if(!it.owner)it.owner=prof}}
   mPut(it);closeSheet($('#mSheet'));render();
   toast(mEdit.isNew?`Added ${it.name||it.note||TITLES[k]}`:'Saved','Undo',()=>{if(before)mPut(before);else mDel(it.id);touched.forEach(mPut);render()});
+  if(k==='spend'&&it.note){learnRule(it);const key=storeKey(it.note),c=mGet(it.cat);
+    if(c&&key&&(!before||before.cat!==it.cat)){const others=mk('spend').filter(x=>x.id!==it.id&&x.cat!==it.cat&&storeKey(x.note)===key);
+      if(others.length)setTimeout(async()=>{if(await askYes(`Also set ${others.length} other ${esc(it.note)} purchase${others.length===1?'':'s'} to ${esc(c.name)}?`,'Koki will also use this for new ones automatically.',`Yes, set ${others.length===1?'it':'all'}`)){
+        const prev=others.map(clone);for(const x of others){x.cat=it.cat;x.owner=c.owner;mPut(x)}render();toast(`Updated ${others.length} purchase${others.length===1?'':'s'}`,'Undo',()=>{prev.forEach(mPut);render()})}},450)}}
 }
+function askYes(title,msg,yes){return new Promise(res=>{const d=$('#askSheet');$('#askT').innerHTML=title;$('#askM').textContent=msg||'';$('#askYes').textContent=yes||'Yes';
+  const done=v=>{d.removeEventListener('close',onc);closeSheet(d);res(v)},onc=()=>res(false);d.addEventListener('close',onc,{once:true});
+  $('#askYes').onclick=()=>done(true);$('#askNo').onclick=()=>done(false);openSheet(d)})}
 $('#mForm').addEventListener('submit',saveM);
 $('#mCancel').addEventListener('click',()=>closeSheet($('#mSheet')));
-$('#mBody').addEventListener('input',()=>{mShow();mCalc()});$('#mBody').addEventListener('change',e=>{
+$('#mBody').addEventListener('input',e=>{mShow();mCalc();
+  if(mEdit.kind==='spend'&&mEdit.isNew&&e.target.dataset.k==='note'){const r=ruleFor(e.target.value);if(!r)return;
+    if(!mEdit.mCat&&mGet(r.cat)){const ch=$(`#mBody input[data-k=cat][value="${r.cat}"]`);if(ch&&!ch.checked){ch.checked=true;ch.closest('label')?.scrollIntoView({block:'nearest',inline:'center'})}}
+    const sel=$('#mf-from');if(!mEdit.mFrom&&r.from&&sel&&[...sel.options].some(o=>o.value===r.from))sel.value=r.from;
+    const h=$('#mLearn');if(h)h.hidden=false}});$('#mBody').addEventListener('change',e=>{if(e.isTrusted&&e.target.dataset.k==='cat')mEdit.mCat=1;if(e.isTrusted&&e.target.dataset.k==='from')mEdit.mFrom=1;
   if(mEdit.kind==='buy'&&e.target.dataset.k==='store'){const p=(mEdit.it.prices||[]).find(p=>p.store===e.target.value);if(p)$('#mf-amt').value=(+p.price).toFixed(2)}
   mShow();mCalc()});
 $('#mBody').addEventListener('click',e=>{
@@ -2889,9 +2969,11 @@ async function scanReceipt(file){
     P=parseReceipt(res?.data?.text||'');
   }catch(e){failed=true}
   closeSheet($('#rcBusy'));
-  const [from,fromSure]=matchFrom(P);
-  const cat=P.catNames.map(n=>mk('cat').find(c=>c.name.toLowerCase()===n.toLowerCase())).find(Boolean);
+  let [from,fromSure]=matchFrom(P);const rule=ruleFor(P.store);
+  if(!fromSure&&rule?.from&&mGet(rule.from)){from=rule.from;fromSure=true}
+  const cat=(rule&&mGet(rule.cat))||P.catNames.map(n=>mk('cat').find(c=>c.name.toLowerCase()===n.toLowerCase())).find(Boolean);
   openM('spend',null,{id,amt:P.total??'',date:P.date,note:P.store,from,cat:cat?.id||mk('cat')[0]?.id,rc:!!thumb},{title:'Check this receipt'});
+  if(rule){const h=$('#mLearn');if(h)h.hidden=false}
   const warn=[];
   if(failed)warn.push('The receipt couldn’t be read. Check your connection, then fill it in here.');
   else{if(!(P.total>0))warn.push('The total wasn’t found. Enter the amount.');else if(!P.sure)warn.push('The total wasn’t clear. Check the amount.');
@@ -2931,11 +3013,11 @@ $('#mremoved').addEventListener('click',e=>{const b=e.target.closest('[data-rest
   const x={...it};const was=x.removed?.how;delete x.removed;delete x.ended;
   if(x.kind==='spend'&&x.from&&was==='deleted')adjSrc(x.from,-(+x.amt||0));
   mPut(x);render();toast(`Restored ${x.name||x.note||'it'}`)});
-// ================= Sync across devices (same Supabase project and login as NION; Kyro has its own table) =================
+// ================= Sync across devices (same Supabase project and login as NION; Koki has its own table) =================
 // Every saved key gets a "last changed" time (mycal.mt). A sync pulls the account's copy, keeps the newer copy of each key,
 // saves the result here and pushes it back. Which person is showing and the current view stay on each device.
 const SB={url:'https://dgzlfetjxfgioepxynyi.supabase.co',key:'sb_publishable_CC-CUUPuXJx6mpVar2_miQ_ZlG7eLGt'};
-const SYNC_SKIP=/^mycal\.(sync|mt|profile|view|lastBackup|sbc)$/;
+const SYNC_SKIP=/^mycal\.(sync|mt|profile|view|lastBackup|sbc|lock)$/;
 const syncKey=k=>typeof k==='string'&&k.startsWith('mycal.')&&!SYNC_SKIP.test(k);
 const rawGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}};
 const rawSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
@@ -3001,7 +3083,7 @@ async function syncNow(){
       else if(u.status!==409)throw new Error('save '+u.status);
     }
     syMsg='';
-  }catch(e){if(e.message!=='refresh')syMsg=e.message==='table'?'Kyro’s table isn’t set up in Supabase yet.':'Couldn’t sync right now. It will try again.'}
+  }catch(e){if(e.message!=='refresh')syMsg=e.message==='table'?'Koki’s table isn’t set up in Supabase yet.':'Couldn’t sync right now. It will try again.'}
   finally{syBusy=false;syApplying=false;renderSync();if(syAgain){syAgain=false;syncNow()}}
 }
 function startSyncPoll(){clearInterval(syPoll);syPoll=setInterval(()=>{if(!document.hidden)syncNow()},30000)}
@@ -3017,13 +3099,13 @@ function renderSync(){
   }
 }
 $('#syncGrp').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('button[type=submit]');b.disabled=true;$('#syErr').textContent='';
-  try{const r=await syncSignIn($('#syE').value.trim(),$('#syP').value,false);if(r==='confirm')$('#syErr').textContent='Check your email to confirm, then sign in.';else toast('Signed in. Kyro now syncs across your devices.')}
+  try{const r=await syncSignIn($('#syE').value.trim(),$('#syP').value,false);if(r==='confirm')$('#syErr').textContent='Check your email to confirm, then sign in.';else toast('Signed in. Koki now syncs across your devices.')}
   catch(x){$('#syErr').textContent=x.message||'Couldn’t sign in.'}finally{b.disabled=false}});
 $('#syncGrp').addEventListener('click',async e=>{
   if(e.target.id==='syNew'){const f=$('#syncForm');if(!f.reportValidity())return;e.target.disabled=true;$('#syErr').textContent='';
-    try{const r=await syncSignIn($('#syE').value.trim(),$('#syP').value,true);$('#syErr').textContent=r==='confirm'?'Account made. Check your email to confirm, then sign in.':'';if(r==='ok')toast('Account made. Kyro now syncs across your devices.')}
+    try{const r=await syncSignIn($('#syE').value.trim(),$('#syP').value,true);$('#syErr').textContent=r==='confirm'?'Account made. Check your email to confirm, then sign in.':'';if(r==='ok')toast('Account made. Koki now syncs across your devices.')}
     catch(x){$('#syErr').textContent=x.message||'Couldn’t make the account.'}finally{e.target.disabled=false}}
-  if(e.target.id==='syOut'){syncSignOut();toast('Signed out. Kyro stays on this device.')}
+  if(e.target.id==='syOut'){syncSignOut();toast('Signed out. Koki stays on this device.')}
   if(e.target.id==='syNow')syncNow();
 });
 renderSync();if(signedIn()){syncNow();startSyncPoll()}
@@ -3186,6 +3268,64 @@ setInterval(()=>{if((view==='week'||view==='day')&&!$$('dialog').some(d=>d.open)
  const setVH=()=>{let h=window.innerHeight;if(standalone){const land=matchMedia('(orientation: landscape)').matches;const full=land?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height);if(full>h)h=full}document.documentElement.style.setProperty('--vh',h+'px')};setVH();addEventListener('resize',setVH);addEventListener('orientationchange',()=>setTimeout(setVH,300));if(window.visualViewport)visualViewport.addEventListener('resize',setVH)}
 themeCSS();setSch(null);applySkin();render();connect();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}}
+
+// ---------- App lock: Face ID / Touch ID with a 4-digit PIN backup (this device only) ----------
+const LK=(()=>{
+  const get=()=>lsGet('mycal.lock',{}),put=v=>lsSet('mycal.lock',v);
+  const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+  async function hash(pin,salt){const t=salt+':'+pin;if(crypto.subtle){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return b64(d)}let h=2166136261;for(const c of t)h=Math.imul(h^c.charCodeAt(0),16777619);return 'f'+(h>>>0).toString(36)}
+  const bioName=()=>/iPhone|iPad/.test(navigator.userAgent)?'Face ID':/Mac/.test(navigator.userAgent)?'Touch ID':/Windows/.test(navigator.userAgent)?'Windows Hello':'Face ID';
+  const bioOk=async()=>{try{return !!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(_){return false}};
+  async function bioCreate(){const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'Koki'},user:{id:rnd(16),name:'kyro',displayName:'Koki'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000,attestation:'none'}});return b64(c.rawId)}
+  async function bioCheck(){const L=get();if(!L.cred)return false;try{const a=await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:unb64(L.cred),transports:['internal']}],userVerification:'required',timeout:60000}});return !!a}catch(_){return false}}
+  let mode='',entry='',first='',locked=false,fails=0,waitTill=0,skipNext=0,onSet=null;
+  const scr=$('#lockScr');
+  $('#lkKeys').innerHTML=['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k=>k?`<button type="button" data-k="${k}">${k}</button>`:'<span></span>').join('');
+  const dots=()=>$$('#lkDots i').forEach((d,i)=>d.classList.toggle('on',i<entry.length));
+  const msg=(t,bad)=>{const m=$('#lkM');m.textContent=t;m.classList.toggle('bad',!!bad);if(bad){$('#lkDots').classList.remove('shake');void $('#lkDots').offsetWidth;$('#lkDots').classList.add('shake')}};
+  function show(m,note){mode=m;entry='';dots();scr.hidden=false;document.documentElement.classList.add('locked');const L=get(),pad=m!=='choice'&&(m!=='unlock'||!!L.pin);
+    $('#lkForgotBox').hidden=true;$('#lkForgot').hidden=m!=='unlock';$('#lkForgot').textContent=L.pin?'Forgot PIN?':'Use your Koki login instead';$('#lkCancel').hidden=m==='unlock';
+    $('#lkKeys').hidden=!pad;$('#lkDots').hidden=!pad;$('#lkChoice').hidden=m!=='choice';$('#lkAddPin').textContent='Add a backup PIN';$('#lkSkip').textContent='Skip, '+bioName()+' only';
+    $('#lkT').textContent=m==='unlock'?'Koki is locked':m==='choice'?bioName()+' is set up':m==='set1'?'Choose a 4-digit PIN':'Enter the PIN again';
+    msg(note||(m==='unlock'?(L.pin?'Use '+bioName()+' or enter your PIN':'Use '+bioName()+' to open Koki'):m==='choice'?'A PIN is optional. It’s a backup in case '+bioName()+' doesn’t work.':m==='set1'?'You’ll use it if '+bioName()+' doesn’t work':'To make sure it’s right'));
+    const f=$('#lkFace');f.hidden=!(m==='unlock'&&L.cred);f.textContent='Unlock with '+bioName()}
+  function hide(){scr.hidden=true;document.documentElement.classList.remove('locked');locked=false;mode=''}
+  async function tryBio(){if(!get().cred)return;if(await bioCheck())hide();}
+  async function key(k){if(Date.now()<waitTill)return;if(k==='⌫'){entry=entry.slice(0,-1);dots();return}if(entry.length>=4)return;entry+=k;dots();if(entry.length<4)return;
+    await new Promise(r=>setTimeout(r,120));const L=get();
+    if(mode==='unlock'){if(await hash(entry,L.salt)===L.pin){fails=0;hide()}else{fails++;entry='';dots();if(fails>=5){waitTill=Date.now()+30000;fails=0;msg('Too many tries. Wait 30 seconds.',true)}else msg('Wrong PIN. Try again.',true)}}
+    else if(mode==='set1'){first=entry;show('set2')}
+    else if(mode==='set2'){if(entry!==first){first='';show('set1');msg('The PINs didn’t match. Choose again.',true);return}
+      const salt=b64(rnd(12)),L=get();put({...L,on:true,salt,pin:await hash(entry,salt),cred:L.cred||''});hide();const cb=onSet;onSet=null;cb&&cb()}}
+  $('#lkKeys').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)key(b.dataset.k)});
+  document.addEventListener('keydown',e=>{if(scr.hidden)return;if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('⌫')});
+  $('#lkFace').addEventListener('click',tryBio);
+  $('#lkCancel').addEventListener('click',()=>{const L=get();if(!L.on&&!L.pin)put({});hide();onSet=null;renderLock()});
+  $('#lkForgot').addEventListener('click',()=>{$('#lkForgotBox').hidden=false;$('#lkKeys').hidden=true;$('#lkDots').hidden=true;$('#lkForgot').hidden=true;$('#lkFace').hidden=true;msg('')});
+  $('#lkSign').addEventListener('click',async()=>{const b=$('#lkSign');b.disabled=true;try{const r=await syncSignIn($('#lkEm').value.trim(),$('#lkPw').value);if(r!=='ok')throw 0;put({});hide();renderLock();toast('Lock turned off. You can turn it back on in Settings.')}catch(_){msg('That email or password didn’t work.',true)}b.disabled=false});
+  function lockNow(){if(!get().on||locked)return;locked=true;show('unlock')}
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(skipNext>Date.now())return;lockNow()}else if(locked&&mode==='unlock')setTimeout(tryBio,350)});
+  for(const id of ['#rcIn','#rcCam','#bkFile'])$(id)?.addEventListener('click',()=>{skipNext=Date.now()+120000});
+  window.addEventListener('focus',()=>{skipNext=0});
+  async function turnOn(){let cred='';if(await bioOk()){try{cred=await bioCreate()}catch(_){}}
+    if(cred){put({on:false,cred,salt:'',pin:''});show('choice')}
+    else{put({});onSet=()=>{renderLock();toast(`PIN lock is on (${bioName()} isn’t available here)`)};show('set1',bioName()+' isn’t available here, so choose a PIN to lock Koki')}}
+  $('#lkSkip').addEventListener('click',()=>{const L=get();L.on=true;put(L);hide();renderLock();toast(bioName()+' lock is on')});
+  $('#lkAddPin').addEventListener('click',()=>{onSet=()=>{const L=get();L.on=true;put(L);renderLock();toast(bioName()+' lock is on, with a backup PIN')};show('set1')});
+  return{get,show,turnOn,lockNow,tryBio,bioName,isOn:()=>!!get().on,
+    changePin(){const had=!!get().pin;onSet=()=>{renderLock();toast(had?'PIN changed':'Backup PIN added')};show('set1')},
+    removePin(){const L=get();if(!L.cred)return;L.pin='';L.salt='';put(L);renderLock();toast('PIN removed. '+bioName()+' only.')}};
+})();
+function renderLock(){const L=LK.get(),g=$('#lockGrp');if(!g)return;
+  g.innerHTML=`<div class="opt"><label class="ol" for="lockSw">Lock with ${LK.bioName()}<small>Asks every time Koki opens. A backup PIN is optional. This device only.</small></label><input type="checkbox" class="sw" id="lockSw" role="switch"${L.on?' checked':''}></div>`+(L.on?`<div class="opt"><span class="ol">Backup PIN<small>${L.pin?(L.cred?'Optional. Used if '+LK.bioName()+' doesn’t work':LK.bioName()+' isn’t set up here, so the PIN is needed'):'Off. '+LK.bioName()+' only'}</small></span><span style="display:flex;gap:6px">${L.pin&&L.cred?'<button type="button" class="btn" id="lockPinOff">Remove</button>':''}<button type="button" class="btn" id="lockPin">${L.pin?'Change':'Add PIN'}</button></span></div>`:'')}
+document.addEventListener('change',e=>{if(e.target.id!=='lockSw')return;window.__lkCancelled=false;if(e.target.checked){e.target.checked=false;LK.turnOn()}else{e.target.checked=true;
+  const L=LK.get();LK.show('unlock');$('#lkT').textContent=L.pin?'Enter your PIN to turn the lock off':'Use '+LK.bioName()+' to turn the lock off';$('#lkForgot').hidden=true;$('#lkCancel').hidden=false;
+  const t=setInterval(()=>{if($('#lockScr').hidden){clearInterval(t);if(!window.__lkCancelled){lsSet('mycal.lock',{});toast('Lock turned off')}window.__lkCancelled=false;renderLock()}},200)}});
+document.addEventListener('click',e=>{if(e.target.id==='lockPin')LK.changePin();if(e.target.id==='lockPinOff')LK.removePin();if(e.target.id==='lkCancel')window.__lkCancelled=true});
+renderLock();if(LK.isOn()){LK.lockNow();setTimeout(LK.tryBio,400)}
+
 }
 </script>
 <div class="lframe" aria-hidden="true"></div><i class="lcorner tl" aria-hidden="true"></i><i class="lcorner tr" aria-hidden="true"></i><i class="lcorner bl" aria-hidden="true"></i><i class="lcorner br" aria-hidden="true"></i>
@@ -3225,17 +3365,33 @@ book:'<path d="M4 4.5h6a2 2 0 0 1 2 2V20a2 2 0 0 0-2-2H4zM20 4.5h-6a2 2 0 0 0-2 
 calc:'<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h7"/>',
 target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
 cal:'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
+folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9"/>',
+coat:'<path d="M8.5 3L4 6v15h6V10M15.5 3L20 6v15h-6V10M8.5 3L12 8l3.5-5M12 8v13"/>',
+shoe:'<path d="M3 16.5V12l5-1 3-4 3 2 1 3 5 1.5c1 .3 1.5 1 1.5 2v1z"/><path d="M3 16.5h18.5V19H3z"/>',
+watch:'<circle cx="12" cy="12" r="5.5"/><path d="M9.5 6.8l.8-3.8h3.4l.8 3.8M9.5 17.2l.8 3.8h3.4l.8-3.8M12 9.8V12l1.6 1"/>',
+note:'<path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 11h8M8 15h5"/>',
+search:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>',
+petri:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="6"/><circle cx="10" cy="10.5" r="1.2"/><circle cx="14" cy="13.5" r="1.5"/><circle cx="14.5" cy="9.5" r=".8"/>',
+syringe:'<path d="M17 3l4 4M19 5l-9.5 9.5M7.5 12l4.5 4.5M8.7 15.3L3 21M11.5 8l1.5 1.5M14 5.5l1.5 1.5"/>',
+party:'<path d="M3.5 20.5L9 7l8 8z"/><path d="M7 14l3 3M14 7.5l1.5-3.5M16.5 9.5l3.5-1.5M12 6c.8-1.3.8-2.8 0-4M18 12c1.3-.8 2.8-.8 4 0"/>',
+polish:'<path d="M8.5 10h7v10a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1z"/><path d="M10 10V6h4v4M11 6V2.5h2V6M8.5 14h7"/>',
+siren:'<path d="M6.5 18.5V13a5.5 5.5 0 0 1 11 0v5.5"/><path d="M4.5 18.5h15V21h-15zM12 2.5v2.5M4.5 5.5l1.6 1.6M19.5 5.5l-1.6 1.6M10 13a2 2 0 0 1 2-2"/>',
+camera:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>',
+tag:'<path d="M3 12.5V4a1 1 0 0 1 1-1h8.5l8.5 8.5-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
 star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'};
-const E={'🏠':'house','🏡':'house','⚡':'bolt','💡':'bolt','💧':'drop','🚿':'drop','📶':'signal','🌐':'signal','📡':'signal','📱':'phone','☎️':'phone','💳':'card','🩺':'steth','🏥':'steth','🦷':'steth','🛡️':'shield','🛡':'shield','🎵':'music','🎶':'music','🎧':'head','📺':'tv','🎬':'film','🍿':'film','🍎':'cloud','☁️':'cloud','🤖':'chip','💻':'chip','🏋️':'dumbbell','🏋':'dumbbell','💪':'dumbbell','🛒':'cart','🧺':'cart','💵':'cash','💰':'cash','💸':'cash','🪙':'cash','🏦':'bank','🎓':'cap','🏫':'cap','📚':'book','📖':'book','🐾':'paw','🐶':'paw','🐱':'paw','🐕':'paw','🐈':'paw','🧾':'receipt','📄':'receipt','🧮':'abacus','🐷':'piggy','🐖':'piggy','🎁':'gift','🚗':'car','🚙':'car','⛽':'fuel','🍔':'food','🍕':'food','🍽️':'food','🍴':'food','☕':'food','💊':'pill','🛍️':'bag','👕':'bag','✈️':'plane','🧰':'calc','💼':'bag','🎯':'target','⭐':'star','📤':'cash','📥':'cash','🔁':'cash','↩️':'cash','📅':'cal','🗓️':'cal','📆':'cal','📶':'signal','🧴':'drop','🩲':'bag','🧻':'receipt','🔧':'calc'};
+const E={'🏠':'house','🏡':'house','⚡':'bolt','💡':'bolt','💧':'drop','🚿':'drop','📶':'signal','🌐':'signal','📡':'signal','📱':'phone','☎️':'phone','💳':'card','🩺':'steth','🏥':'steth','🦷':'steth','🛡️':'shield','🛡':'shield','🎵':'music','🎶':'music','🎧':'head','📺':'tv','🎬':'film','🍿':'film','🍎':'cloud','☁️':'cloud','🤖':'chip','💻':'chip','🏋️':'dumbbell','🏋':'dumbbell','💪':'dumbbell','🛒':'cart','🧺':'cart','💵':'cash','💰':'cash','💸':'cash','🪙':'cash','🏦':'bank','🎓':'cap','🏫':'cap','📚':'book','📖':'book','🐾':'paw','🐶':'paw','🐱':'paw','🐕':'paw','🐈':'paw','🧾':'receipt','📄':'receipt','🧮':'abacus','🐷':'piggy','🐖':'piggy','🎁':'gift','🚗':'car','🚙':'car','⛽':'fuel','🍔':'food','🍕':'food','🍽️':'food','🍴':'food','☕':'food','💊':'pill','🛍️':'bag','👕':'bag','✈️':'plane','🧰':'calc','💼':'bag','🎯':'target','⭐':'star','🗂️':'folder','🗂':'folder','📁':'folder','🧪':'flask','🥼':'coat','👟':'shoe','👞':'shoe','⌚':'watch','📝':'note','✏️':'note','🔎':'search','🔍':'search','🧫':'petri','💉':'syringe','🎉':'party','🎊':'party','🥳':'party','💅':'polish','💄':'polish','🚨':'siren','⚠️':'siren','📷':'camera','📸':'camera','🏷️':'tag','🎮':'chip','🧸':'gift','🎨':'polish','🧼':'drop','🏛️':'bank','💲':'cash','🏢':'house','🔌':'bolt','🔥':'bolt','📦':'bag','🎟️':'film','🍷':'food','🍺':'food','🛵':'car','🚌':'car','🚕':'car','🅿️':'car','🔒':'shield','📈':'target','🏖️':'plane','🧳':'plane','👶':'gift','💍':'gift','🐠':'paw','🐦':'paw','📤':'cash','📥':'cash','🔁':'cash','↩️':'cash','📅':'cal','🗓️':'cal','📆':'cal','📶':'signal','🧴':'drop','🩲':'bag','🧻':'receipt','🔧':'calc'};
 const svg=k=>`<svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${P[k]}</svg>`;
 let q=0;function run(){q=0;if(document.documentElement.dataset.skin!=='rustic')return;
   for(const m of document.querySelectorAll('.mi:not([data-gi])')){const t=m.textContent.trim();if(!t||m.querySelector('svg')){m.dataset.gi='-';continue}
-    const k=E[t]||E[t.replace(/️/g,'')];m.dataset.gi=k?t:'e';if(k){m.dataset.em=t;m.innerHTML=svg(k)}}
-  for(const h of document.querySelectorAll('.msec>span:not([data-gi]),.mdegh:not([data-gi])')){h.dataset.gi='1';const f=h.firstChild;if(!f||f.nodeType!==3)continue;
-    const mm=/^(\S+)\s+/.exec(f.nodeValue);if(!mm)continue;const k=E[mm[1]]||E[mm[1].replace(/️/g,'')];if(!k)continue;
-    h.dataset.orig=h.innerHTML;f.nodeValue=f.nodeValue.slice(mm[0].length);h.insertAdjacentHTML('afterbegin',svg(k))}}
+    const k=E[t]||E[t.replace(/️/g,'')];m.dataset.gi=k?t:'e';m.dataset.em=t;m.innerHTML=k?svg(k):`<span class="gem">${t}</span>`}
+  for(const h of document.querySelectorAll('.msec>span:not([data-gi]),.mdegh:not([data-gi]),#mBody .chips label:not([data-gi]),.bar:not([data-gi])')){h.dataset.gi='1';const f=[...h.childNodes].find(n=>n.nodeType===3&&n.nodeValue.trim());if(!f)continue;
+    const mm=/^\s*(\p{Extended_Pictographic}[️‍\p{Extended_Pictographic}]*)\s*/u.exec(f.nodeValue);if(!mm)continue;const k=E[mm[1]]||E[mm[1].replace(/️/g,'')];
+    h.dataset.orig=h.innerHTML;f.nodeValue=f.nodeValue.slice(mm[0].length);const t=document.createElement('span');t.className='gwrap';t.innerHTML=k?svg(k):`<span class="gem">${mm[1]}</span>`;f.parentNode.insertBefore(t,f)}}
 new MutationObserver(()=>{if(!q)q=requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true});
 return{run,undo(){for(const h of document.querySelectorAll('[data-orig]')){h.innerHTML=h.dataset.orig;delete h.dataset.orig}for(const m of document.querySelectorAll('.mi[data-em]')){m.textContent=m.dataset.em;delete m.dataset.em}for(const m of document.querySelectorAll('.mi[data-gi]'))delete m.dataset.gi}};})();
 </script>
+
+
 </body>
 </html>

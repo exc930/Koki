@@ -1,11 +1,11 @@
 {
-  "name": "Kyro",
-  "short_name": "Kyro",
+  "name": "Koki",
+  "short_name": "Koki",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#3a1d0c",
-  "theme_color": "#5b3a24",
+  "background_color": "#3a2516",
+  "theme_color": "#3a2516",
   "icons": [
     {
       "src": "icon-192.png",
