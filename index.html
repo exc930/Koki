@@ -1100,6 +1100,25 @@ html[data-skin=deco][data-mode=day] .mbar.good i,html[data-skin=deco][data-mode=
 html[data-skin=deco][data-mode=day] .mleg i[style*=sf2]{background:#a8741f!important}
 html[data-skin=deco][data-mode=day] .msec>span,html[data-skin=deco][data-mode=day] .tabs .tl,html[data-skin=deco][data-mode=day] .tabs>button,html[data-skin=deco][data-mode=day] .set h2,html[data-skin=deco][data-mode=day] .vlab .vt,html[data-skin=deco][data-mode=day] .mbsum small,html[data-skin=deco][data-mode=day] .msum small,html[data-skin=deco][data-mode=day] .mtab th,html[data-skin=deco][data-mode=day] .txnav b,html[data-skin=deco][data-mode=day] .txday span,html[data-skin=deco][data-mode=day] .wk,html[data-skin=deco][data-mode=day] .msub,html[data-skin=deco][data-mode=day] .btn.pri,html[data-skin=deco][data-mode=day] .grp .pill button{text-shadow:0 0 .7px currentColor,0 0 .7px currentColor,0 0 .7px currentColor!important;font-weight:400}
 html[data-skin=deco][data-mode=day] .msec>span{color:#2a1a04!important}html[data-skin=deco][data-mode=day] .tabs .tl{color:#3a2606!important}
+
+/* Stop pages sliding sideways; Coming up row stays inside the frame */
+.mview{overflow-x:hidden;overscroll-behavior-x:none}
+html[data-skin=deco] .hcar{margin:0;padding:2px 0 12px;scroll-padding:0}
+/* Coming up cards: marble + gold frame like the rest */
+html[data-skin=deco] .upc{border:4px solid transparent!important;border-radius:18px!important;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)) padding-box,url(deco-marble.webp) center/cover padding-box,linear-gradient(135deg,#fff0b8 0%,#e8b85a 22%,#a8741f 48%,#f2cf78 70%,#8c5f17 100%) border-box!important;box-shadow:inset 0 0 0 1.5px #2a1a05,inset 0 0 0 3px rgba(255,220,140,.5),0 0 0 1px #3a2608,0 0 12px rgba(232,184,90,.25),0 6px 14px rgba(0,0,0,.55)!important;color:#f3e6c4}
+html[data-skin=deco] .upc .ut{background:linear-gradient(180deg,rgba(232,184,90,.28),rgba(232,184,90,.1))!important;box-shadow:inset 0 0 0 1px rgba(232,184,90,.55)}
+html[data-skin=deco] .upc .mi{border:2px solid #d9b46a!important;background:radial-gradient(circle at 50% 35%,#1b2a22,#060a08)!important;box-shadow:0 0 0 2px #1a1205,0 2px 6px rgba(0,0,0,.5)}
+html[data-skin=deco] .upc .un{color:#e9d9b0!important}
+html[data-skin=deco] .upc .ua{color:#fff3d6!important;font-family:'Playfair Display',Georgia,serif!important;font-weight:700!important}
+html[data-skin=deco] .upc .uf{border-top:1px solid rgba(232,184,90,.55)!important;color:#f3e2b8}
+html[data-skin=deco][data-mode=dusk] .upc{background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)) padding-box,url(deco-marble.webp) center/cover padding-box,linear-gradient(135deg,#fff0b8 0%,#e8b85a 22%,#a8741f 48%,#f2cf78 70%,#8c5f17 100%) border-box!important}
+html[data-skin=deco][data-mode=day] .upc{background:linear-gradient(rgba(255,252,242,.15),rgba(255,252,242,.15)) padding-box,url(deco-cream.webp) center/cover padding-box,linear-gradient(135deg,#fff0b8 0%,#e8b85a 22%,#a8741f 48%,#f2cf78 70%,#8c5f17 100%) border-box!important;box-shadow:inset 0 0 0 1.5px #8c5f17,inset 0 0 0 2.5px rgba(255,240,200,.7),0 0 8px rgba(168,116,31,.25),0 4px 10px rgba(70,45,10,.25)!important;color:#2a1f10}
+html[data-skin=deco][data-mode=day] .upc .ut{background:linear-gradient(180deg,rgba(168,116,31,.25),rgba(168,116,31,.08))!important;box-shadow:inset 0 0 0 1px rgba(140,95,23,.5)}
+html[data-skin=deco][data-mode=day] .upc .mi{border-color:#a8741f!important;background:radial-gradient(circle at 50% 35%,#fffaf0,#efe2c4)!important;color:#8c5f17!important;box-shadow:0 0 0 2px #f4ead3,0 2px 5px rgba(70,45,10,.25)}
+html[data-skin=deco][data-mode=day] .upc .un{color:#5a4526!important}
+html[data-skin=deco][data-mode=day] .upc .ua{color:#2a1f10!important;text-shadow:none!important}
+html[data-skin=deco][data-mode=day] .upc .uf{border-top-color:rgba(140,95,23,.5)!important;color:#3a2606!important}
+html[data-skin=deco] .upc .uf.late{color:#ff6a55!important}html[data-skin=deco][data-mode=day] .upc .uf.late{color:#b3261e!important}
 </style>
 </head>
 <body>
@@ -1174,7 +1193,7 @@ html[data-skin=deco][data-mode=day] .msec>span{color:#2a1a04!important}html[data
           <div class="opt"><span class="ol">Restore or import<small>Adds events, calendars and money from a backup or import file</small></span><button class="obtn" id="bkLoad">Choose file</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
         </div>
         <p class="fine status"></p>
-        <p class="fine">Koki · version 12.15</p>
+        <p class="fine">Koki · version 12.16</p>
       </div>
     </section>
   </main>
