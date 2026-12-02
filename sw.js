@@ -1,5 +1,5 @@
-const CACHE='kyro-v12-14';
-const SHELL=['./','index.html','manifest.json','icon-180.png','icon-192.png','icon-512.png','kyro-logo.png','cam-coin.png'];
+const CACHE='kyro-v12-15';
+const SHELL=['./','index.html','manifest.json','icon-180.png','icon-192.png','icon-512.png','kyro-logo.png','cam-coin.png','deco-top.webp','deco-band.webp','deco-arch.webp','deco-marble.webp','deco-cream.webp','deco-top-day.webp','deco-band-day.webp','deco-arch-day.webp','deco-side-l.png','deco-side-r.png','deco-poiret.woff2','deco-playfair-400.woff2','deco-playfair-700.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
