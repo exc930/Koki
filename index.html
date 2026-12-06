@@ -1643,6 +1643,8 @@ html[data-skin=emerald][data-mode=day]:not(.wide) #scanTab span{box-shadow:0 0 0
 html[data-skin=emerald]:not(.wide) #scanTab:active span{transform:translate(-50%,-50%) scale(.94)!important}
 html[data-skin=emerald]:not(.wide) #scanTab svg{color:#efce7e!important;width:32px!important;height:32px!important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
 /*EMCSSEND*/
+/*DATEFIX*/.two>*{min-width:0}input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;display:block}input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0}select{min-width:0;max-width:100%;text-overflow:ellipsis}/*DATEFIXEND*/
+.myr{margin:-4px 14px 6px;text-align:right;font-size:.9rem;font-weight:600;color:var(--mute)}html[data-skin=rustic] .myr{font-family:Lora,serif}html[data-skin=deco] .myr{font-family:'Playfair Display',serif;text-align:center;margin:-16px 14px 10px;font-size:.82rem;color:#d9b46a;opacity:.85}html[data-skin=emerald] .myr{margin:-12px 4px 8px;font-size:.78rem;font-weight:600;color:var(--ac);opacity:.75}html[data-skin=emerald][data-mode=day] .myr{color:#8a6420}
 </style>
 </head>
 <body>
@@ -1721,7 +1723,7 @@ html[data-skin=emerald]:not(.wide) #scanTab svg{color:#efce7e!important;width:32
           <div class="opt"><span class="ol">Restore or import<small>Adds events, calendars and money from a backup or import file</small></span><button class="obtn" id="bkLoad">Choose file</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
         </div>
         <p class="fine status"></p>
-        <p class="fine">Koki · version 12.20</p>
+        <p class="fine">Koki · version 12.21</p>
       </div>
     </section>
   </main>
@@ -3193,7 +3195,7 @@ function renderBills(){
       else h+=`<ul class="mlist">${PB.map(bRow).join('')}${SU.map(x=>{const i=supInfo(x),low=i.buy&&i.buy<=todayK();return row({icon:'🛒',title:`${x.name}${x.pet?` · ${esc(x.pet)}`:''}`,sub:`<span class="${low?'late':''}">${i.buy?'Buy by '+relDay(i.buy):'Add how much you have'}</span>${i.best?` · best at ${esc(i.best.store)}`:''}`,amt:i.best?fm(i.best.price):'',edit:x.id})}).join('')}</ul>`;
       return h};
     const order=[...new Set([...cats,'pets'])].sort((a,b)=>Object.keys(BCAT).indexOf(a)-Object.keys(BCAT).indexOf(b));
-    for(const c of order){if(c==='pets'){h+=petsBlock();continue}const L=regular.filter(x=>(x.cat||'other')===c);h+=secH(`${BCAT[c]?.[0]||'🧾'} ${BCAT[c]?.[1]||'Other'}`,`${fm0(L.reduce((t,x)=>t+perMo(x),0))}/mo${c==='sub'?` · ${fm0(L.reduce((t,x)=>t+perMo(x),0)*12)}/yr`:''}`)+`<ul class="mlist">${L.map(bRow).join('')}</ul>`}
+    for(const c of order){if(c==='pets'){h+=petsBlock();continue}const L=regular.filter(x=>(x.cat||'other')===c);h+=secH(`${BCAT[c]?.[0]||'🧾'} ${BCAT[c]?.[1]||'Other'}`,`${fm0(L.reduce((t,x)=>t+perMo(x),0))}/mo`)+(c==='sub'?`<p class="myr">${fm0(L.reduce((t,x)=>t+perMo(x),0)*12)} a year</p>`:'')+`<ul class="mlist">${L.map(bRow).join('')}</ul>`}
   }
   if(billTab==='school'){
     const S=B.filter(x=>x.cat==='school'||(x.cat==='loan'&&x.deg)),degs=[...new Set(S.map(x=>x.deg||''))].sort((a,b)=>(a===''?1:0)-(b===''?1:0)||a.localeCompare(b)),showDeg=degs.some(Boolean);
